@@ -1,5 +1,9 @@
 # NullBreach Engineering Guide
 
+@AGENTS.md
+
+@.agents/agent-standard.md
+
 **Last updated:** October 4, 2026
 
 ## Product and architecture
@@ -73,3 +77,11 @@ Public indexing is limited to the Astro Spanish and English landing routes. The 
 - Treat authentication, authorization, untrusted input, migrations, and CI/CD as security-sensitive changes.
 
 `AGENTS.md` is the authoritative delivery policy for automated agents.
+
+## Shared git flow
+
+<!-- shared-git-flow:start -->
+
+@.claude/shared-git-flow.md
+
+<!-- shared-git-flow:end -->

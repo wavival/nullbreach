@@ -3,3 +3,5 @@ apps/landing/dist/
 coverage/
 playwright-report/
 test-results/
+.agents/
+.claude/shared-git-flow.md

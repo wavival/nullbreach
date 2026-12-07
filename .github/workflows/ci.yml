@@ -49,3 +49,10 @@ jobs:
             });
         env:
           STATUS: ${{ job.status }}
+
+  ci:
+    needs: [quality]
+    if: always()
+    uses: ./.github/workflows/product-ci.yml
+    with:
+      quality-result: ${{ needs.quality.result }}
