@@ -66,7 +66,7 @@ Branch protection for `dev`, `stg`, and `main` comes from `rules/flow.json` in `
 - lint, format, TypeScript, Prisma validation, unit coverage, and Next.js build (the `quality` job of `ci.yml`)
 - Playwright E2E tests
 - automated static review
-- secret scanning (`gitleaks.yml`, thin caller of `shared-gitleaks.yml`) and dependency scanning (`security-scan.yml`, unchanged)
+- secret scanning (`gitleaks.yml`, thin caller of `shared-gitleaks.yml`), dependency scanning (`security-scan.yml`, unchanged) and CodeQL (`codeql.yml`, thin caller of `shared-codeql.yml`, informational)
 - successful staging deployment before production promotion
 
 Use Node.js 24.x and npm 11 or newer. The stack is Astro, Next.js App Router, React, TypeScript, Prisma ORM, Prisma Postgres, NextAuth, Jest, Playwright, GitHub Actions, and Vercel.
