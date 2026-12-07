@@ -3,6 +3,7 @@
 ## Unreleased
 
 - Adopted `lumina-w/engineering-standards` v1.11.0: the shared callers moved off `lumina-w/agents@v4`, `ci.yml` reports the `ci / gate` check through `product-ci.yml`, `promote-dev-to-stg.yml` promotes `dev` to `stg`, `.github/CODEOWNERS` follows the standard template, and the repo carries `.agents/agent-standard.md` and `.claude/shared-git-flow.md`, imported from `AGENTS.md` and `CLAUDE.md`.
+- Upgraded Next.js and `eslint-config-next` to 16.5.1 and applied `npm audit fix`, clearing the critical and high-severity advisories that failed the dependency audit (36 advisories down to 19 moderate).
 - Added `docs/ROADMAP.md` with the pending decisions, security work and product gaps.
 - Aligned the landing copy, license line and search keywords with what the code does: AI-assisted analysis instead of static analysis or SAST, and MIT instead of all rights reserved.
 - Answered a database failure in password reset with a 503 instead of an unhandled error, and corrected the reset-password section of `docs/api.md`.
