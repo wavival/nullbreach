@@ -1,5 +1,16 @@
 # NullBreach Delivery Rules
 
+## Mandatory standard
+
+Before any change, read `.agents/agent-standard.md` and follow it. It is the
+Lúmina W agent standard, a byte-for-byte copy of `docs/agent-standard.md` in
+`lumina-w/engineering-standards`: branches, commits, verification, collision
+checks, pull requests, merging limits and documentation. Never edit the copy
+here; change the canonical file and recopy it. This file adds only what is
+specific to this repository and wins over the standard where they overlap.
+
+The git flow of this repo is in `.claude/shared-git-flow.md`.
+
 ## Promotion gate
 
 Never create, merge, push, or otherwise promote changes to the next environment branch while a required check for the current source commit is pending, failing, cancelled, skipped after a failure, or unavailable.
@@ -47,11 +58,12 @@ Commit headers and generated documentation must not contain em dashes.
 
 ## Required checks
 
-Branch protection for `dev`, `stg`, and `main` must require:
+Branch protection for `dev`, `stg`, and `main` comes from `rules/flow.json` in `lumina-w/engineering-standards`, applied by its `repo-sync.yml` (this repo is listed under `personal_repos`). The checks come from these workflows:
 
-- branch flow validation (`validate-pr-base.yml`, thin caller of `lumina-w/agents`' `shared-validate-pr-base.yml`)
-- commitlint for every work commit and each promotion PR title (`commit-lint.yml`/`pr-title.yml`, thin callers of the same repo's `shared-commitlint.yml`/`shared-pr-title.yml`; `commitlint.config.cjs` stays local, pending a `DEV_STANDARDS_DEPLOY_KEY` secret to extend `@lumina-w/dev-standards/commitlint`)
-- lint, format, TypeScript, Prisma validation, unit coverage, and Next.js build (`ci.yml`, unchanged)
+- branch flow validation (`validate-pr-base.yml`, thin caller of `lumina-w/engineering-standards`' `shared-validate-pr-base.yml`)
+- commitlint for every work commit and each promotion PR title (`commit-lint.yml`/`pr-title.yml`, thin callers of the same repo's `shared-commitlint.yml`/`shared-pr-title.yml`, with the local `commitlint.config.cjs`)
+- `ci / gate` (`ci.yml` calls `product-ci.yml`, which passes only when the `quality` job passed)
+- lint, format, TypeScript, Prisma validation, unit coverage, and Next.js build (the `quality` job of `ci.yml`)
 - Playwright E2E tests
 - automated static review
 - secret scanning (`gitleaks.yml`, thin caller of `shared-gitleaks.yml`) and dependency scanning (`security-scan.yml`, unchanged)
