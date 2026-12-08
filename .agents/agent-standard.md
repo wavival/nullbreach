@@ -16,6 +16,7 @@ stricter than this file, it applies to the owner's sessions only.
 ## Contents
 
 <!-- toc -->
+
 - [How a repository carries it](#how-a-repository-carries-it)
 - [Language and writing](#language-and-writing)
 - [Before the first change](#before-the-first-change)
@@ -28,21 +29,23 @@ stricter than this file, it applies to the owner's sessions only.
 - [Merging](#merging)
 - [Cleanup](#cleanup)
 - [Documentation](#documentation)
+- [Credentials and remote access](#credentials-and-remote-access)
 - [Asking for confirmation](#asking-for-confirmation)
 - [How it is enforced](#how-it-is-enforced)
 - [Setting up a collaborator's machine](#setting-up-a-collaborators-machine)
+
 <!-- tocstop -->
 
 ## How a repository carries it
 
 Every product repository has, committed:
 
-| File | Read by | What it holds |
-|---|---|---|
-| `AGENTS.md` | Codex, Cursor, Copilot, Gemini and most other agents | Pointer to this standard plus the repo's own commands, architecture and constraints. |
-| `.agents/agent-standard.md` | Every agent, through `AGENTS.md` | Byte-for-byte copy of this file. Never edited in the repo: change it here, then recopy. |
-| `CLAUDE.md` | Claude Code | Imports `@AGENTS.md`, so Claude reads the same text, plus `@.claude/shared-git-flow.md`. |
-| `.claude/settings.json` | Claude Code | Registers the layer 2 hooks of this package, written by `setup.sh --claude`. |
+| File                        | Read by                                              | What it holds                                                                            |
+| --------------------------- | ---------------------------------------------------- | ---------------------------------------------------------------------------------------- |
+| `AGENTS.md`                 | Codex, Cursor, Copilot, Gemini and most other agents | Pointer to this standard plus the repo's own commands, architecture and constraints.     |
+| `.agents/agent-standard.md` | Every agent, through `AGENTS.md`                     | Byte-for-byte copy of this file. Never edited in the repo: change it here, then recopy.  |
+| `CLAUDE.md`                 | Claude Code                                          | Imports `@AGENTS.md`, so Claude reads the same text, plus `@.claude/shared-git-flow.md`. |
+| `.claude/settings.json`     | Claude Code                                          | Registers the layer 2 hooks of this package, written by `setup.sh --claude`.             |
 
 Templates for `AGENTS.md` and `CLAUDE.md` are in `templates/agents/`.
 
@@ -95,6 +98,17 @@ make an agent stricter, never looser: it cannot lift a rule of this file.
    `refactor`, `docs`, `test`, `security`; a ticket goes after the type). Never
    a `claude/` prefix or any other tool's auto-generated name.
 5. One task, one branch, one PR. Unrelated work goes on its own branch.
+6. Work in a worktree of the one clone, on any machine. A repository has a
+   single clone per machine, and every task runs in a `git worktree` of it,
+   created inside that clone under `.agents/worktrees/`, on a branch named as in
+   step 4:
+   `git worktree add -b <type>/<description> .agents/worktrees/<type>-<description> <start point>`.
+   Never a second clone, a copied folder or a sibling directory of the same
+   code (`<repo>-dev`, `<repo>-billing`): they share no branches, stashes or
+   worktree list with the clone, so the collision checks and the cleanup
+   cannot see the work in them. `.agents/worktrees/` is in the repository's
+   `.gitignore`. The path is the same for every agent (Claude Code, Codex or
+   any other), never a tool's own folder such as `.claude/worktrees/`.
 
 ## User interface
 
@@ -137,8 +151,9 @@ repo's `AGENTS.md` gives) and from then on everything runs in it:
   `uv sync` or language runtime on the host, not even for the editor (the
   editor attaches through `.devcontainer/devcontainer.json`).
 - Installing, adding a dependency, running tests, linters, migrations and
-  scripts all happen in the container (`docker compose run --rm <service>
-  <command>` or `docker compose exec`). A new dependency goes into the
+  scripts all happen in the container
+  (`docker compose run --rm <service> <command>` or `docker compose exec`).
+  A new dependency goes into the
   manifest and lockfile and is picked up by rebuilding the image.
 - Environment values come from `.env.local` (from `.env.example`), passed to
   Compose; they are never exported in the host shell.
@@ -250,6 +265,23 @@ regenerates its table of contents with `docs_toc.py --fix`
 - It writes for scanning: tables for values that share fields, numbered
   lists for steps, bullets for rules, paragraphs of at most 6 lines.
 
+## Credentials and remote access
+
+- An agent reaches GitHub only through the API and HTTPS, authenticated with
+  its own token (`gh` or a token the operator gave it). It never uses SSH:
+  no `git@github.com:` remotes, no `ssh` to servers, no SSH keys. SSH is for
+  the human owner only.
+- An agent never reads local credential files: `~/.ssh/`, `~/.cloudflared/`,
+  `~/.railway/`, `~/.git-credentials`, `~/.netrc`, or a backup of any of
+  them. A task that seems to need one stops and asks the human.
+- `~/.npmrc` (the GitHub Packages token), `~/.docker/` and `~/.config/gh/`
+  stay readable: package installs, the Docker CLI and `gh` need them. An
+  agent uses them through those tools and never prints or copies their
+  contents.
+- Enforcement on the owner's machine: Claude Code `permissions.deny` `Read`
+  rules for those paths in the user-level `settings.json` (managed in
+  `lumina-w/wavival-coding-config`). Other agents follow the rule as written.
+
 ## Asking for confirmation
 
 The agent asks the human operating it before anything hard to reverse or
@@ -262,11 +294,11 @@ collides, and stop.
 
 Rules in prose rely on the agent following them. These layers do not:
 
-| Layer | Where | Applies to | Can a person skip it |
-|---|---|---|---|
-| 1. Git hooks (`hooks/`) | Every clone where `setup.sh` ran | Any agent and any person | Yes, `--no-verify` or not running `setup.sh` |
-| 2. Claude Code hooks (`claude-hooks/`) | `.claude/settings.json` of the repo | Claude Code sessions | Yes, by editing local settings |
-| 3. CI and branch protection | GitHub | Everything that reaches the remote | No |
+| Layer                                  | Where                               | Applies to                         | Can a person skip it                         |
+| -------------------------------------- | ----------------------------------- | ---------------------------------- | -------------------------------------------- |
+| 1. Git hooks (`hooks/`)                | Every clone where `setup.sh` ran    | Any agent and any person           | Yes, `--no-verify` or not running `setup.sh` |
+| 2. Claude Code hooks (`claude-hooks/`) | `.claude/settings.json` of the repo | Claude Code sessions               | Yes, by editing local settings               |
+| 3. CI and branch protection            | GitHub                              | Everything that reaches the remote | No                                           |
 
 Layer 3 is the real gate: commit lint, PR title, PR base validation, required
 checks and protected branches reject what breaks the rules whatever tool
@@ -274,7 +306,8 @@ produced it. Layers 1 and 2 only make the agent find out earlier.
 
 ## Setting up a collaborator's machine
 
-Once per clone of a product repo:
+Once per clone of a product repo (one clone per repo on each machine; tasks
+run in worktrees of it, see [Before the first change](#before-the-first-change)):
 
 1. Install the repo's dependencies, which include `@lumina-w/dev-standards`.
 2. Run `bash node_modules/@lumina-w/dev-standards/setup.sh --claude`. It
