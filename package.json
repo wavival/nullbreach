@@ -16,7 +16,7 @@
     "npm": ">=11"
   },
   "scripts": {
-    "dev": "next dev",
+    "dev": "next dev --hostname 127.0.0.1 --port 3002",
     "build": "npm run landing:publish && next build --webpack",
     "start": "next start",
     "lint": "eslint .",
