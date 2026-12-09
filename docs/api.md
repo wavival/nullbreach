@@ -14,12 +14,12 @@
 
 ## API locations
 
-| Resource         | Production                                       | Local                                          |
-| ---------------- | ------------------------------------------------ | ---------------------------------------------- |
-| Swagger UI       | `https://www.wavival.dev/nullbreach/swagger`     | `http://localhost:3000/nullbreach/swagger`     |
-| OpenAPI document | `https://www.wavival.dev/nullbreach/api/openapi` | `http://localhost:3000/nullbreach/api/openapi` |
-| API base URL     | `https://www.wavival.dev/nullbreach/api`         | `http://localhost:3000/nullbreach/api`         |
-| Health           | `https://www.wavival.dev/nullbreach/api/health`  | `http://localhost:3000/nullbreach/api/health`  |
+| Resource         | Production                                       | Local                                                     |
+| ---------------- | ------------------------------------------------ | --------------------------------------------------------- |
+| Swagger UI       | `https://www.wavival.dev/nullbreach/swagger`     | `http://nullbreach.localhost:3002/nullbreach/swagger`     |
+| OpenAPI document | `https://www.wavival.dev/nullbreach/api/openapi` | `http://nullbreach.localhost:3002/nullbreach/api/openapi` |
+| API base URL     | `https://www.wavival.dev/nullbreach/api`         | `http://nullbreach.localhost:3002/nullbreach/api`         |
+| Health           | `https://www.wavival.dev/nullbreach/api/health`  | `http://nullbreach.localhost:3002/nullbreach/api/health`  |
 
 The source defines Swagger at `/swagger` and the OpenAPI document at `/api/openapi`. The current production deployment returns `404` for both routes, so they will become available at the production URLs after the next deployment that includes these routes.
 
