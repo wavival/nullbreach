@@ -36,7 +36,7 @@ git pull --ff-only
 git switch -c feature/short-description
 ```
 
-Valid prefixes are `feature`, `fix`, and `chore`. Dependabot branches are accepted only when GitHub creates them.
+Valid prefixes are `feature`, `fix`, and `chore`. Renovate branches (`renovate/*`) are accepted only when Renovate creates them.
 
 ## Commits
 

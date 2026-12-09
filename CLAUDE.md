@@ -63,7 +63,7 @@ Only two deployable environments are used:
 - `preview`: the Vercel Preview environment used only by the `stg` branch.
 - `production`: the Vercel production environment bound to `main`.
 
-Automatic Git deployments are disabled in `vercel.json`. GitHub Actions performs all builds, migrations, deployments, health checks, and deployed E2E tests. Do not deploy `dev`, feature branches, Dependabot branches, or previews from branches other than `stg`.
+Automatic Git deployments are disabled in `vercel.json`. GitHub Actions performs all builds, migrations, deployments, health checks, and deployed E2E tests. Do not deploy `dev`, feature branches, Renovate branches, or previews from branches other than `stg`.
 
 The Next.js product is a child microfrontend of `wavival-dev` at `/nullbreach/:path*`. The build publishes the Astro landing and its crawl assets at `/nullbreach` and `/nullbreach/en`; the product owns nested routes. Keep the parent routing contract, `lib/paths.ts`, Next.js rewrites, NextAuth configuration, browser links, and API requests synchronized.
 
