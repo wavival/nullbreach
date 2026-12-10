@@ -36,7 +36,7 @@ Only two deployable environments are permitted:
 - `preview`: Vercel Preview environment, used only by the `stg` branch.
 - `production`: Vercel production environment, branch `main`.
 
-Automatic Git deployments are disabled. GitHub Actions is the only deployment path. Never deploy `dev`, work branches, Dependabot branches, or Preview deployments from branches other than `stg`.
+Automatic Git deployments are disabled. GitHub Actions is the only deployment path. Never deploy `dev`, work branches, Renovate branches, or Preview deployments from branches other than `stg`.
 
 Staging and production must never share a Prisma Postgres resource, session secret, or OpenAI API key. Production uses `prisma-postgres-amber-crystal`; staging uses `nullbreach-stg-postgres`.
 

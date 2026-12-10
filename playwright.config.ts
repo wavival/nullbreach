@@ -1,7 +1,7 @@
 import { defineConfig, devices } from "@playwright/test";
 
 const externalBaseURL = process.env.E2E_BASE_URL?.trim();
-const baseURL = externalBaseURL || "http://localhost:3000";
+const baseURL = externalBaseURL || "http://nullbreach.localhost:3002";
 const protectionBypass = process.env.VERCEL_AUTOMATION_BYPASS_SECRET?.trim();
 
 export default defineConfig({

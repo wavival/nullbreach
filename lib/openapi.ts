@@ -8,7 +8,10 @@ export const openapiDocument = {
   },
   servers: [
     { url: "https://www.wavival.dev/nullbreach", description: "Production" },
-    { url: "http://localhost:3000/nullbreach", description: "Local" },
+    {
+      url: "http://nullbreach.localhost:3002/nullbreach",
+      description: "Local",
+    },
   ],
   tags: [{ name: "Health" }, { name: "Authentication" }, { name: "Workspace" }],
   paths: {
