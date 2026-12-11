@@ -26,6 +26,9 @@ jobs:
       - run: corepack enable
       - run: pnpm install --frozen-lockfile
       - run: pnpm --filter @nullbreach/web exec playwright install --with-deps chromium
+      - name: Build @nullbreach/ui (web imports its dist)
+        if: inputs.base_url == ''
+        run: pnpm exec turbo run build --filter=@nullbreach/ui
       - name: Run E2E tests
         run: pnpm --filter @nullbreach/web run test:e2e
         env:

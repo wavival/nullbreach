@@ -2,6 +2,9 @@
 
 ## Unreleased
 
+- Added `@nullbreach/ui` (`ui/`), the design system shared by the product, the landing and the docs: unified `--nb-*` tokens, a Tailwind v4 theme, router-agnostic React components, Storybook on port 6025 and an axe WCAG 2.2 AA suite over every story. `web` dropped `tailwind.config.ts` and its local look-alike components; the landing renders the library at build time with no client JavaScript.
+- Added a preliminary, noindex documentation site in `docs/` (`@nullbreach/docs`, port 4406) with the `ui` Storybook under `/storybook`, deployed from `stg` and `main` by `deploy-docs.yml` once `VERCEL_DOCS_PROJECT_ID` exists.
+- Added the Docker development environment (`Dockerfile`, `compose.yml`, `.devcontainer/`).
 - Restructured the repository as a pnpm 11 and Turborepo workspace: the Next.js product moved to `web/` (`@nullbreach/web`), the Astro landing to `page/` (`@nullbreach/page`) and the internal Markdown docs to `internal/`. `npm` and `package-lock.json` are gone; root commands follow the monorepo command catalog (`pnpm run help`), local secrets live in `web/.env.local`, and the Vercel project builds from the `web` root directory.
 - Added CodeQL (`codeql.yml`) through the shared `shared-codeql.yml` of `lumina-w/engineering-standards` v1.11.2: JavaScript, TypeScript and workflow code on pushes and pull requests to `dev`, `stg` and `main` and weekly, informational (results in Security > Code scanning).
 - Adopted `lumina-w/engineering-standards` v1.11.0: the shared callers moved off `lumina-w/agents@v4`, `ci.yml` reports the `ci / gate` check through `product-ci.yml`, `promote-dev-to-stg.yml` promotes `dev` to `stg`, `.github/CODEOWNERS` follows the standard template, and the repo carries `.agents/agent-standard.md` and `.claude/shared-git-flow.md`, imported from `AGENTS.md` and `CLAUDE.md`.

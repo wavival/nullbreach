@@ -23,18 +23,20 @@ Browser
 
 ## Product boundaries
 
-The repository contains two deployable surfaces:
+The repository contains two deployments: the product deployment (landing, frontend and backend, one Vercel project) and the documentation site.
 
 - Landing: `page/`, public, bilingual, static, indexable, and independent from authenticated state.
 - Frontend: authentication screens and the protected chat and analysis workspace.
 - Backend: route handlers, authentication callbacks, validation, provider clients, persistence, and migrations.
+- Documentation: `docs/`, preliminary, static, noindex, deployed to its own Vercel project with the `ui/` Storybook under `/storybook`.
+- Design system: `ui/` (`@nullbreach/ui`), an internal package that every surface renders its interface from. It is not deployed on its own.
 
 The build publishes the exact Astro landing paths as static files in the Next.js deployment, while nested product paths are served by Next.js. Both surfaces preserve the `/nullbreach` public base path.
 
 ## Brand identity
 
 - Tone: direct, calm, technical, and useful. Explain risk without fear-based copy.
-- Visual system: dark navy surfaces, cyan accents, monospace details, strong spacing, and accessible contrast.
+- Visual system: dark navy surfaces, cyan accents, monospace details, strong spacing, and accessible contrast. The tokens (`--nb-*`) and components live in `@nullbreach/ui`, checked against WCAG 2.2 AA with axe.
 - Landing: one clear `h1`, structured sections, visible focus states, reduced-motion support, semantic landmarks, canonical URLs, Open Graph metadata, and JSON-LD.
 - Author presence: use the portfolio portrait of Valentina Ramírez with descriptive alternative text and link to `wavival.dev`.
 

@@ -94,7 +94,7 @@ docker compose up --build
 docker compose run --rm web pnpm run db:migrate
 ```
 
-`compose.yml` starts PostgreSQL (port 55470), web and page from the `dev` stage of the `Dockerfile`; `.devcontainer/devcontainer.json` attaches the editor to the `web` service. Every command below runs inside it, for example `docker compose run --rm web pnpm run check`. Outside Docker, the same commands work with Node 24 and `corepack enable`:
+`compose.yml` starts PostgreSQL (port 55470), web, page, the ui Storybook and docs from the `dev` stage of the `Dockerfile`; `.devcontainer/devcontainer.json` attaches the editor to the `web` service. Every command below runs inside it, for example `docker compose run --rm web pnpm run check`. Outside Docker, the same commands work with Node 24 and `corepack enable`:
 
 ```bash
 pnpm run setup
@@ -102,7 +102,7 @@ pnpm run db:migrate
 pnpm dev
 ```
 
-`pnpm run setup` installs the workspace, creates `web/.env.local` from `.env.example` and installs the git hooks. `pnpm dev` starts the product on `http://nullbreach.localhost:3002/nullbreach` the landing on `http://nullbreach.localhost:4329/nullbreach`, the ui Storybook on `http://localhost:6025` and the docs on `http://localhost:4406`; `pnpm dev --filter=@nullbreach/page` runs only the landing. `pnpm run help` lists every command.
+`pnpm run setup` installs the workspace, creates `web/.env.local` from `.env.example` and installs the git hooks. `pnpm dev` starts the product on `http://nullbreach.localhost:3002/nullbreach`, the landing on `http://nullbreach.localhost:4329/nullbreach`, the ui Storybook on `http://localhost:6025` and the docs on `http://localhost:4406`; `pnpm dev --filter=@nullbreach/page` runs only the landing. `pnpm run help` lists every command.
 
 ## Quality and security
 
@@ -112,7 +112,7 @@ pnpm run test:e2e
 pnpm audit --audit-level=critical
 ```
 
-`pnpm run verify` includes Astro checks and build, Next.js validation and build, Prisma validation, TypeScript, formatting, linting, and unit coverage. Playwright tests the authenticated product separately.
+`pnpm run verify` includes Astro checks and build, Next.js validation and build, Prisma validation, TypeScript, formatting, linting, and unit coverage. Playwright tests the authenticated product separately, and `test:e2e` also runs the ui axe suite over every Storybook story.
 
 Read [SECURITY.md](SECURITY.md) before reporting a vulnerability. The landing must remain static and free of secrets; the product reads runtime secrets only from server-side environment variables documented in [.env.example](.env.example).
 

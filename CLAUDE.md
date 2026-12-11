@@ -24,7 +24,7 @@ Do not reintroduce client-side AI keys or browser-managed authentication tokens.
 
 ## Runtime and commands
 
-Use Node.js 24.x and pnpm 11 (`packageManager`, enabled with Corepack). Every command runs from the root; `pnpm run help` lists them and `--filter=@nullbreach/<web|page>` picks one component.
+Use Node.js 24.x and pnpm 11 (`packageManager`, enabled with Corepack). Every command runs from the root; `pnpm run help` lists them and `--filter=@nullbreach/<web|page|ui|docs>` picks one component.
 
 Develop inside Docker (`compose.yml`, `Dockerfile` target `dev`, `.devcontainer/`): `docker compose up --build`, then `docker compose run --rm web <command>`.
 

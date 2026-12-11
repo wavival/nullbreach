@@ -96,6 +96,12 @@ Never rewrite an applied migration. Deployment workflows run `prisma migrate dep
 
 Update [internal/api.md](internal/api.md) whenever a route, method, authentication rule, request body, response body, limit, or status code changes. Update `.env.example`, README, CLAUDE, AGENTS, and DESIGN when their documented contract changes. Changes to `page/` must pass `pnpm run typecheck --filter=@nullbreach/page` and remain static, accessible, and indexable.
 
+## Interface changes
+
+`web`, `page` and `docs` build their interface only from `@nullbreach/ui` (`ui/`). Do not style a local look-alike of a component: when one is missing, add it to `ui/` with a story, a unit test and an entry in `ui/e2e/a11y.spec.ts`, then use it. Before opening the PR run `pnpm --filter @nullbreach/ui run test:e2e`, which checks every story against WCAG 2.2 AA. `page` and `docs` render the components at build time only: never add a `client:*` directive.
+
+`docs/` is a preliminary, noindex site. It renders the API reference from `internal/api.md`, so keep that file the single source.
+
 ## Security reports
 
 Do not open a public issue containing secrets, personal data, private URLs, or actionable exploit details. Use GitHub's private vulnerability reporting for suspected security issues.
