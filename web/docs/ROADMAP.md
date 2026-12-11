@@ -2,7 +2,7 @@
 
 > Last updated: 2026-10-02
 
-What is pending. The detail of each change lives in [CHANGELOG.md](/CHANGELOG.md).
+What is pending. The detail of each change lives in the changelog of each component (`web/`, `page/`, `ui/`, `docs/`).
 
 ## Needs a decision from the owner
 

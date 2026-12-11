@@ -3,6 +3,13 @@ description: Report a suspected vulnerability without including secrets.
 labels: ["type: security"]
 body:
   - type: dropdown
+    id: component
+    attributes:
+      label: Component
+      description: The folder the change belongs to.
+      options: [web, page, ui, docs, repository]
+    validations: { required: true }
+  - type: dropdown
     attributes: { label: Severity, options: [low, medium, high, critical] }
     validations: { required: true }
   - type: textarea

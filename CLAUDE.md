@@ -17,7 +17,7 @@ NullBreach is a pnpm and Turborepo monorepo with an Astro landing in `page/` (`@
 - AI: the OpenAI SDK is used only by server-side modules and route handlers.
 - Email: Brevo is used server-side for password-reset messages when its production variables are configured.
 - Tests: Jest in `web/__tests__/unit` and Playwright in `web/__tests__/e2e`.
-- API contract: `internal/api.md`.
+- API contract: `web/docs/api.md`.
 - Design decisions: `DESIGN.md`.
 
 Do not reintroduce client-side AI keys or browser-managed authentication tokens. Keep the landing static: Astro pages that render `@nullbreach/ui` React components at build time only, never with a `client:*` directive.

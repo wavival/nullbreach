@@ -70,7 +70,7 @@ Production uses the Vercel Marketplace Prisma Postgres resource `prisma-postgres
 
 The application uses same-origin JSON route handlers. Private routes require a valid NextAuth session cookie. Input limits are enforced before invoking paid services or writing persistent data. Responses use explicit HTTP status codes and a stable `{ "error": "..." }` error shape.
 
-The complete contract is in [internal/api.md](internal/api.md).
+The complete contract is in [web/docs/api.md](web/docs/api.md).
 
 ## Security controls
 

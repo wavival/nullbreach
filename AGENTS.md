@@ -73,7 +73,7 @@ Use Node.js 24.x and pnpm 11. The repository is a pnpm workspace (`web`, `page`,
 
 ## Documentation
 
-Keep `README.md`, `CLAUDE.md`, `CONTRIBUTING.md`, `DESIGN.md`, `internal/api.md`, and `.env.example` in English and synchronized with behavior. Remove stale instructions in the same change that invalidates them.
+Keep `README.md`, `CLAUDE.md`, `CONTRIBUTING.md`, `DESIGN.md`, `web/docs/api.md`, and `.env.example` in English and synchronized with behavior. Remove stale instructions in the same change that invalidates them.
 
 ## Cleanup after merge
 

@@ -39,7 +39,7 @@ The Next.js application in `web/` owns sign-in, registration, password recovery,
 | `internal/`                               |                    | Markdown           | API reference, case study, roadmap    |
 | `.github/workflows/`                      |                    | GitHub Actions     | Quality, security, and delivery gates |
 
-The repository is a pnpm workspace driven by Turborepo. `web`, `page` and `docs` build their interface only from `@nullbreach/ui` (`pnpm --filter @nullbreach/ui dev` opens its Storybook on port 6025). `docs` (port 4406) renders the developer guide and the API reference from `internal/api.md`, publishes the Storybook under `/storybook`, and deploys to its own Vercel project through `deploy-docs.yml` once the `VERCEL_DOCS_PROJECT_ID` secret exists. Every command runs from the root, and `--filter=<package>` picks one component.
+The repository is a pnpm workspace driven by Turborepo. `web`, `page` and `docs` build their interface only from `@nullbreach/ui` (`pnpm --filter @nullbreach/ui dev` opens its Storybook on port 6025). `docs` (port 4406) renders the developer guide and the API reference from `web/docs/api.md`, publishes the Storybook under `/storybook`, and deploys to its own Vercel project through `deploy-docs.yml` once the `VERCEL_DOCS_PROJECT_ID` secret exists. Every command runs from the root, and `--filter=<package>` picks one component.
 
 The shared public contract is `https://www.wavival.dev/nullbreach`. The build publishes the Astro output as static files in the Next.js deployment, which serves the exact landing paths (`/nullbreach`, `/nullbreach/en`, sitemap, and robots) and preserves `/nullbreach/:path*` for product routes.
 
@@ -51,7 +51,7 @@ The shared public contract is `https://www.wavival.dev/nullbreach`. The build pu
 - Spanish sign in: [www.wavival.dev/nullbreach/en/login](https://www.wavival.dev/nullbreach/en/login)
 - Swagger UI: [production](https://www.wavival.dev/nullbreach/swagger) and [local](http://nullbreach.localhost:3002/nullbreach/swagger)
 - OpenAPI document: [production](https://www.wavival.dev/nullbreach/api/openapi) and [local](http://nullbreach.localhost:3002/nullbreach/api/openapi)
-- API reference: [internal/api.md](internal/api.md)
+- API reference: [web/docs/api.md](web/docs/api.md)
 - Case study: [internal/case-study.md](internal/case-study.md)
 - Repository: [github.com/wavival/nullbreach](https://github.com/wavival/nullbreach)
 - Crawler guidance: [robots.txt](https://www.wavival.dev/nullbreach/robots.txt), [sitemap](https://www.wavival.dev/nullbreach/sitemap-index.xml), and [llms.txt](https://www.wavival.dev/nullbreach/llms.txt)
