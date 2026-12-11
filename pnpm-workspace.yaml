@@ -1,6 +1,7 @@
 packages:
   - web
   - page
+  - ui
 
 # Install scripts stay off, as with the former `npm ci --ignore-scripts`:
 # the Prisma client is generated explicitly by `db:generate`.
@@ -9,6 +10,7 @@ allowBuilds:
   "@prisma/client": false
   "@prisma/engines": false
   prisma: false
+  esbuild: true
 
 # astro 7.4.14 compiles with @astrojs/compiler-rs 0.5.3, while
 # @astrojs/vite-plugin-astro 0.1.5 pulls 0.6.0 and the two disagree on script

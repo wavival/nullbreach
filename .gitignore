@@ -7,6 +7,8 @@ playwright-report/
 test-results/
 page/.astro/
 page/dist/
+ui/dist/
+ui/storybook-static/
 web/public/nullbreach/
 .env*
 !.env.example

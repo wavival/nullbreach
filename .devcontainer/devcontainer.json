@@ -2,7 +2,7 @@
   "name": "NullBreach",
   "dockerComposeFile": ["../compose.yml"],
   "service": "web",
-  "runServices": ["db", "web", "page"],
+  "runServices": ["db", "web", "page", "ui"],
   "workspaceFolder": "/repo",
   "shutdownAction": "stopCompose",
   "postCreateCommand": "bash scripts/install-git-hooks.sh",

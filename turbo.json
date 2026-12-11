@@ -23,6 +23,7 @@
       ]
     },
     "dev": { "cache": false, "persistent": true },
+    "storybook:build": { "outputs": ["storybook-static/**"] },
     "lint": { "outputs": [] },
     "typecheck": { "dependsOn": ["^build"], "outputs": [] },
     "test": { "outputs": [] },
