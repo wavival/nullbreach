@@ -82,10 +82,19 @@ Google sign-in is enabled only when both `GOOGLE_CLIENT_ID` and `GOOGLE_CLIENT_S
 
 ### Install and run the product
 
+Development runs in Docker: the workstation needs only Docker and git.
+
 ```bash
 git clone git@github.com:wavival/nullbreach.git
 cd nullbreach
-corepack enable
+cp .env.example web/.env.local
+docker compose up --build
+docker compose run --rm web pnpm run db:migrate
+```
+
+`compose.yml` starts PostgreSQL (port 55470), web and page from the `dev` stage of the `Dockerfile`; `.devcontainer/devcontainer.json` attaches the editor to the `web` service. Every command below runs inside it, for example `docker compose run --rm web pnpm run check`. Outside Docker, the same commands work with Node 24 and `corepack enable`:
+
+```bash
 pnpm run setup
 pnpm run db:migrate
 pnpm dev

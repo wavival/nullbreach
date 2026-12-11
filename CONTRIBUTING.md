@@ -16,12 +16,13 @@ Thank you for contributing. This process keeps changes secure, traceable, and de
 ```bash
 git clone git@github.com:wavival/nullbreach.git
 cd nullbreach
-nvm use
-corepack enable
-pnpm run setup
-pnpm run db:migrate
-pnpm run typecheck
+cp .env.example web/.env.local
+docker compose up --build
+docker compose run --rm web pnpm run db:migrate
+docker compose run --rm web pnpm run typecheck
 ```
+
+Install, test, lint and migrate inside the `web` service (`docker compose run --rm web <command>`), never on the workstation. A dependency change is picked up with `docker compose up --build --renew-anon-volumes`.
 
 Replace the safe placeholders in `web/.env.local` with local-only credentials. Never commit that file.
 

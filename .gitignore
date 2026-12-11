@@ -13,3 +13,6 @@ web/public/nullbreach/
 *.tsbuildinfo
 .vercel
 .agents/worktrees/
+# Written by `next dev`; the repo-level AGENTS.md carries the same rules.
+web/AGENTS.md
+web/CLAUDE.md

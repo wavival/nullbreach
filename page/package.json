@@ -4,7 +4,7 @@
   "private": true,
   "description": "Static Astro landing for NullBreach, published by web under /nullbreach.",
   "scripts": {
-    "dev": "astro dev --host 127.0.0.1 --port 4329 --strictPort",
+    "dev": "astro dev --host ${DEV_HOST:-127.0.0.1} --port 4329 --strictPort",
     "build": "astro build",
     "preview": "astro preview --port 4329",
     "lint": "echo 'not applicable: page is checked by astro check and prettier'",
