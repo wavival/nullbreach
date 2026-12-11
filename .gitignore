@@ -9,6 +9,8 @@ page/.astro/
 page/dist/
 ui/dist/
 ui/storybook-static/
+docs/.astro/
+docs/dist/
 web/public/nullbreach/
 .env*
 !.env.example

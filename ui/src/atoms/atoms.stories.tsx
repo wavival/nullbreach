@@ -48,7 +48,7 @@ export const Wordmark: Story = {
 
 export const Fields: Story = {
   render: () => (
-    <div className="flex max-w-sm flex-col gap-md">
+    <div className="flex max-w-[24rem] flex-col gap-md">
       <Label htmlFor="story-email">Email</Label>
       <Input id="story-email" type="email" />
       <Label htmlFor="story-password">Password</Label>

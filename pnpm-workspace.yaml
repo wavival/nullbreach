@@ -2,6 +2,7 @@ packages:
   - web
   - page
   - ui
+  - docs
 
 # Install scripts stay off, as with the former `npm ci --ignore-scripts`:
 # the Prisma client is generated explicitly by `db:generate`.

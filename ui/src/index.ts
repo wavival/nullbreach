@@ -41,6 +41,8 @@ export type { FormFieldProps } from "@/molecules/form-field";
 export { OutputBlock } from "@/molecules/output-block";
 export type { OutputBlockProps } from "@/molecules/output-block";
 export { Panel } from "@/molecules/panel";
+export { Prose } from "@/molecules/prose";
+export type { ProseProps } from "@/molecules/prose";
 export type { PanelProps } from "@/molecules/panel";
 export { TagList } from "@/molecules/tag-list";
 export type { TagListProps } from "@/molecules/tag-list";

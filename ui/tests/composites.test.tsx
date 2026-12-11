@@ -7,6 +7,7 @@ import {
   Notice,
   OutputBlock,
   Panel,
+  Prose,
   Textarea,
   SiteFooter,
   SiteHeader,
@@ -148,5 +149,17 @@ describe("Textarea, Notice and OutputBlock", () => {
     expect(screen.getByRole("alert")).toHaveTextContent("Bad input");
     expect(screen.getByRole("status")).toHaveTextContent("Sent");
     expect(screen.getByText("result")).toBeVisible();
+  });
+});
+
+describe("Prose", () => {
+  it("wraps rendered markdown", () => {
+    const html = renderToStaticMarkup(
+      <Prose className="extra">
+        <h2>Title</h2>
+      </Prose>,
+    );
+    expect(html).toContain("extra");
+    expect(html).toContain("<h2>Title</h2>");
   });
 });

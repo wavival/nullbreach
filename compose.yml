@@ -19,6 +19,7 @@ x-workspace: &workspace
     - /repo/web/node_modules
     - /repo/page/node_modules
     - /repo/ui/node_modules
+    - /repo/docs/node_modules
 
 services:
   db:
@@ -59,6 +60,12 @@ services:
     command: pnpm --filter @nullbreach/ui dev
     ports:
       - "6025:6025"
+
+  docs:
+    <<: *workspace
+    command: pnpm --filter @nullbreach/docs dev
+    ports:
+      - "4406:4406"
 
 volumes:
   db-data:

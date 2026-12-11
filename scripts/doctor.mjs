@@ -26,7 +26,7 @@ if (pnpmVersion !== expectedPnpm) {
   );
 }
 
-const ports = { web: 3002, page: 4329 };
+const ports = { web: 3002, page: 4329, ui: 6025, docs: 4406 };
 const isFree = (port) =>
   new Promise((resolve) => {
     const server = createServer()

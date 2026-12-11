@@ -3,6 +3,7 @@ import { Input } from "@/atoms/input";
 import { Notice } from "@/atoms/notice";
 import { Textarea } from "@/atoms/textarea";
 import { OutputBlock } from "@/molecules/output-block";
+import { Prose } from "@/molecules/prose";
 import { SeverityBadge } from "@/atoms/severity-badge";
 import { FormField, describedBy } from "@/molecules/form-field";
 import { Panel } from "@/molecules/panel";
@@ -71,12 +72,45 @@ export const Tags: Story = {
 
 export const Analyzer: Story = {
   render: () => (
-    <div className="flex max-w-xl flex-col gap-md">
+    <div className="flex max-w-[36rem] flex-col gap-md">
       <label htmlFor="story-code">Source code</label>
       <Textarea id="story-code" code rows={4} defaultValue="eval(input)" />
       <Notice tone="error">Code is required.</Notice>
       <Notice>Analysis queued.</Notice>
       <OutputBlock>Critical: eval of untrusted input.</OutputBlock>
     </div>
+  ),
+};
+
+export const Document: Story = {
+  render: () => (
+    <Prose>
+      <h1>Getting started</h1>
+      <p>
+        Run <code>pnpm run setup</code>, then read the{" "}
+        <a href="#api">API reference</a>.
+      </p>
+      <ul>
+        <li>Node.js 24</li>
+        <li>pnpm 11</li>
+      </ul>
+      <pre>
+        <code>docker compose up --build</code>
+      </pre>
+      <table>
+        <thead>
+          <tr>
+            <th>Port</th>
+            <th>Service</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>3002</td>
+            <td>web</td>
+          </tr>
+        </tbody>
+      </table>
+    </Prose>
   ),
 };

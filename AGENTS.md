@@ -69,7 +69,7 @@ Branch protection for `dev`, `stg`, and `main` comes from `rules/flow.json` in `
 - secret scanning (`gitleaks.yml`, thin caller of `shared-gitleaks.yml`), dependency scanning (`security-scan.yml`, unchanged) and CodeQL (`codeql.yml`, thin caller of `shared-codeql.yml`, informational)
 - successful staging deployment before production promotion
 
-Use Node.js 24.x and pnpm 11. The repository is a pnpm workspace (`web`, `page`, `ui`) run through Turborepo. The stack is Astro, Next.js App Router, React, TypeScript, Prisma ORM, Prisma Postgres, NextAuth, Jest, Playwright, GitHub Actions, and Vercel.
+Use Node.js 24.x and pnpm 11. The repository is a pnpm workspace (`web`, `page`, `ui`, `docs`) run through Turborepo. The stack is Astro, Next.js App Router, React, TypeScript, Prisma ORM, Prisma Postgres, NextAuth, Jest, Playwright, GitHub Actions, and Vercel.
 
 ## Documentation
 

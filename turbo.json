@@ -24,6 +24,10 @@
     },
     "dev": { "dependsOn": ["^build"], "cache": false, "persistent": true },
     "storybook:build": { "outputs": ["storybook-static/**"] },
+    "@nullbreach/docs#build": {
+      "dependsOn": ["^build", "@nullbreach/ui#storybook:build"],
+      "outputs": ["dist/**"]
+    },
     "lint": { "outputs": [] },
     "typecheck": { "dependsOn": ["^build"], "outputs": [] },
     "test": { "outputs": [] },

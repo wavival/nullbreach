@@ -33,12 +33,13 @@ The Next.js application in `web/` owns sign-in, registration, password recovery,
 | ----------------------------------------- | ------------------ | ------------------ | ------------------------------------- |
 | `page/`                                   | `@nullbreach/page` | Astro              | Static, indexable product landing     |
 | `ui/`                                     | `@nullbreach/ui`   | React, Tailwind v4 | Design system: tokens and components  |
+| `docs/`                                   | `@nullbreach/docs` | Astro              | Preliminary docs site, not indexed    |
 | `web/app/`, `web/components/`             | `@nullbreach/web`  | Next.js App Router | Authenticated product interface       |
 | `web/app/api/`, `web/lib/`, `web/prisma/` | `@nullbreach/web`  | Next.js, Prisma    | API boundary, auth, AI, persistence   |
 | `internal/`                               |                    | Markdown           | API reference, case study, roadmap    |
 | `.github/workflows/`                      |                    | GitHub Actions     | Quality, security, and delivery gates |
 
-The repository is a pnpm workspace driven by Turborepo. `web` and `page` build their interface only from `@nullbreach/ui` (`pnpm --filter @nullbreach/ui dev` opens its Storybook on port 6025). Every command runs from the root, and `--filter=<package>` picks one component.
+The repository is a pnpm workspace driven by Turborepo. `web`, `page` and `docs` build their interface only from `@nullbreach/ui` (`pnpm --filter @nullbreach/ui dev` opens its Storybook on port 6025). `docs` (port 4406) renders the developer guide and the API reference from `internal/api.md`, publishes the Storybook under `/storybook`, and deploys to its own Vercel project through `deploy-docs.yml` once the `VERCEL_DOCS_PROJECT_ID` secret exists. Every command runs from the root, and `--filter=<package>` picks one component.
 
 The shared public contract is `https://www.wavival.dev/nullbreach`. The build publishes the Astro output as static files in the Next.js deployment, which serves the exact landing paths (`/nullbreach`, `/nullbreach/en`, sitemap, and robots) and preserves `/nullbreach/:path*` for product routes.
 
@@ -101,7 +102,7 @@ pnpm run db:migrate
 pnpm dev
 ```
 
-`pnpm run setup` installs the workspace, creates `web/.env.local` from `.env.example` and installs the git hooks. `pnpm dev` starts the product on `http://nullbreach.localhost:3002/nullbreach` and the landing on `http://nullbreach.localhost:4329/nullbreach`; `pnpm dev --filter=@nullbreach/page` runs only the landing. `pnpm run help` lists every command.
+`pnpm run setup` installs the workspace, creates `web/.env.local` from `.env.example` and installs the git hooks. `pnpm dev` starts the product on `http://nullbreach.localhost:3002/nullbreach` the landing on `http://nullbreach.localhost:4329/nullbreach`, the ui Storybook on `http://localhost:6025` and the docs on `http://localhost:4406`; `pnpm dev --filter=@nullbreach/page` runs only the landing. `pnpm run help` lists every command.
 
 ## Quality and security
 

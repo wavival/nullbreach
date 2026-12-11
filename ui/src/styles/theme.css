@@ -33,6 +33,10 @@
   --color-severity-medium: var(--nb-color-severity-medium);
   --color-severity-low: var(--nb-color-severity-low);
 
+  /*
+   * These names shadow the container scale in max-w-*: max-w-xl is 24px,
+   * not 36rem. Use max-w-[<size>] for widths, or max-w-7xl and up.
+   */
   --spacing-xs: var(--nb-space-xs);
   --spacing-sm: var(--nb-space-sm);
   --spacing-md: var(--nb-space-md);
