@@ -44,8 +44,8 @@ The shared public contract is `https://www.wavival.dev/nullbreach`. The build pu
 - English landing: [www.wavival.dev/nullbreach/en](https://www.wavival.dev/nullbreach/en)
 - Sign in: [www.wavival.dev/nullbreach/login](https://www.wavival.dev/nullbreach/login)
 - Spanish sign in: [www.wavival.dev/nullbreach/en/login](https://www.wavival.dev/nullbreach/en/login)
-- Swagger UI: [production](https://www.wavival.dev/nullbreach/swagger) and [local](http://localhost:3000/nullbreach/swagger)
-- OpenAPI document: [production](https://www.wavival.dev/nullbreach/api/openapi) and [local](http://localhost:3000/nullbreach/api/openapi)
+- Swagger UI: [production](https://www.wavival.dev/nullbreach/swagger) and [local](http://nullbreach.localhost:3002/nullbreach/swagger)
+- OpenAPI document: [production](https://www.wavival.dev/nullbreach/api/openapi) and [local](http://nullbreach.localhost:3002/nullbreach/api/openapi)
 - API reference: [docs/api.md](docs/api.md)
 - Case study: [docs/case-study.md](docs/case-study.md)
 - Repository: [github.com/wavival/nullbreach](https://github.com/wavival/nullbreach)
@@ -88,7 +88,7 @@ npm run db:migrate:deploy
 npm run dev
 ```
 
-Open `http://localhost:3000/nullbreach`.
+Open `http://nullbreach.localhost:3002/nullbreach`.
 
 ### Run the landing
 
@@ -96,7 +96,7 @@ Open `http://localhost:3000/nullbreach`.
 npm run landing:dev
 ```
 
-Open `http://localhost:4321/nullbreach`.
+Open `http://nullbreach.localhost:4329/nullbreach`.
 
 ## Quality and security
 

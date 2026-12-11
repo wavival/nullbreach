@@ -1,6 +1,6 @@
 name: Auto-merge into dev
 
-# Thin caller. Logic in lumina-w/agents (automerge-dev.yml).
+# Thin caller. Logic in lumina-w/engineering-standards (automerge-dev.yml).
 on:
   pull_request:
     types: [opened, reopened, ready_for_review]
@@ -9,5 +9,10 @@ permissions: {}
 
 jobs:
   enable:
-    uses: lumina-w/agents/.github/workflows/automerge-dev.yml@v4
-    secrets: inherit
+    uses: lumina-w/engineering-standards/.github/workflows/automerge-dev.yml@v3.0.2
+    # Passed by name: `secrets: inherit` only reaches reusable workflows of the
+    # same organization, and this repo lives in a personal account.
+    secrets:
+      AUTOMERGE_APP_PRIVATE_KEY: ${{ secrets.AUTOMERGE_APP_PRIVATE_KEY }}
+    with:
+      runner-label: ubuntu-latest

@@ -1,8 +1,8 @@
 name: Secret scan
 
-# Thin caller. Logic in lumina-w/agents (shared-gitleaks.yml). Replaces the
+# Thin caller. Logic in lumina-w/engineering-standards (shared-gitleaks.yml). Replaces the
 # gitleaks step formerly inlined in security-scan.yml.
-# lumina-w/agents must stay public: GitHub does not let a repo outside an
+# lumina-w/engineering-standards must stay public: GitHub does not let a repo outside an
 # organization call that organization's private repos' reusable workflows.
 on:
   push:
@@ -15,6 +15,12 @@ permissions:
   pull-requests: read
 
 jobs:
+  # A personal account needs no GITLEAKS_LICENSE (gitleaks-action asks for
+  # one only in organization repos).
   gitleaks:
-    uses: lumina-w/agents/.github/workflows/shared-gitleaks.yml@v4
-    secrets: inherit
+    uses: lumina-w/engineering-standards/.github/workflows/shared-gitleaks.yml@v3.0.2
+    permissions:
+      contents: read
+      pull-requests: read
+    with:
+      runner-label: ubuntu-latest
