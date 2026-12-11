@@ -1,4 +1,16 @@
 ---
+import {
+  Brand,
+  ButtonLink,
+  SeverityBadge,
+  SeverityDot,
+  SiteFooter,
+  SkipLink,
+  TagList,
+  TerminalLink,
+  WindowFrame,
+} from "@nullbreach/ui";
+
 interface Props {
   lang?: "es" | "en";
 }
@@ -8,7 +20,8 @@ const es = lang === "es";
 const base = import.meta.env.BASE_URL;
 const basePath = base.endsWith("/") ? base : `${base}/`;
 const productUrl = "https://www.wavival.dev/nullbreach";
-const docsUrl = "https://github.com/wavival/nullbreach/blob/dev/docs/api.md";
+const repositoryUrl = "https://github.com/wavival/nullbreach";
+const docsUrl = `${repositoryUrl}/blob/dev/internal/api.md`;
 const copy = es
   ? {
       title: "NullBreach | Asistente de ciberseguridad con IA",
@@ -246,27 +259,18 @@ const schema = [
         <span>]</span>
       </span>
     </div>
-    <a class="skip-link" href="#main">
-      {es ? "Saltar al contenido" : "Skip to content"}
-    </a>
+    <SkipLink>{es ? "Saltar al contenido" : "Skip to content"}</SkipLink>
     <header class="site-header">
       <div class="header-inner">
-        <a class="brand" href={`#${copy.home}`} aria-label="NullBreach">
-          <span aria-hidden="true">[</span>
-          <span class="brand-null">null</span>
-          <span class="brand-breach">breach</span>
-          <span aria-hidden="true">]</span>
-        </a>
+        <Brand href={`#${copy.home}`} />
         <nav aria-label={es ? "Navegación principal" : "Main navigation"}>
-          <a href={`#${copy.features}`}>~/{copy.features}</a>
-          <a href={`#${copy.how}`}>~/{copy.how}</a>
-          <a
-            href="https://github.com/wavival/nullbreach"
-            target="_blank"
-            rel="noreferrer"
-          >
-            ~/{copy.project}
-          </a>
+          <TerminalLink href={`#${copy.features}`}>
+            {copy.features}
+          </TerminalLink>
+          <TerminalLink href={`#${copy.how}`}>{copy.how}</TerminalLink>
+          <TerminalLink href={repositoryUrl} external>
+            {copy.project}
+          </TerminalLink>
         </nav>
         <div class="header-actions">
           <div class="language" role="group" aria-label="Language / Idioma">
@@ -281,38 +285,29 @@ const schema = [
               en
             </a>
           </div>
-          <a
-            class="button primary desktop-login"
+          <ButtonLink
+            className="desktop-login"
             href={`${productUrl}/login`}
-            target="_blank"
-            rel="noreferrer"
+            external
+            prompt
           >
-            <span aria-hidden="true">~/</span>
             {copy.signIn}
-          </a>
+          </ButtonLink>
           <details class="mobile-menu">
             <summary aria-label={es ? "Abrir menú" : "Open menu"}>
               <span aria-hidden="true">☰</span>
             </summary>
             <div class="mobile-menu-panel">
-              <a href={`#${copy.features}`}>~/{copy.features}</a>
-              <a href={`#${copy.how}`}>~/{copy.how}</a>
-              <a
-                href="https://github.com/wavival/nullbreach"
-                target="_blank"
-                rel="noreferrer"
-              >
-                ~/{copy.project}
-              </a>
-              <a
-                class="button primary"
-                href={`${productUrl}/login`}
-                target="_blank"
-                rel="noreferrer"
-              >
-                <span aria-hidden="true">~/</span>
+              <TerminalLink href={`#${copy.features}`}>
+                {copy.features}
+              </TerminalLink>
+              <TerminalLink href={`#${copy.how}`}>{copy.how}</TerminalLink>
+              <TerminalLink href={repositoryUrl} external>
+                {copy.project}
+              </TerminalLink>
+              <ButtonLink href={`${productUrl}/login`} external prompt>
                 {copy.signIn}
-              </a>
+              </ButtonLink>
             </div>
           </details>
         </div>
@@ -321,13 +316,11 @@ const schema = [
 
     <main id="main">
       <section id={copy.home} class="hero scanlines">
-        <div class="hero-panel window">
-          <div class="window-bar">
-            <i></i>
-            <i></i>
-            <i></i>
-            <code>nullbreach / scan</code>
-          </div>
+        <WindowFrame
+          className="hero-panel"
+          title="nullbreach / scan"
+          padded={false}
+        >
           <div class="hero-grid">
             <div class="hero-copy">
               <p class="command">
@@ -343,19 +336,22 @@ const schema = [
                 {copy.intro}
               </p>
               <div class="actions">
-                <a
-                  class="button primary"
+                <ButtonLink
+                  size="lg"
                   href={`${productUrl}/login`}
-                  target="_blank"
-                  rel="noreferrer"
+                  external
+                  prompt
                 >
-                  <span aria-hidden="true">~/</span>
                   {copy.signIn}
-                </a>
-                <a class="button ghost" href={`#${copy.features}`}>
-                  <span aria-hidden="true">~/</span>
+                </ButtonLink>
+                <ButtonLink
+                  size="lg"
+                  variant="ghost"
+                  href={`#${copy.features}`}
+                  prompt
+                >
                   {copy.seeFeatures}
-                </a>
+                </ButtonLink>
               </div>
             </div>
             <div
@@ -369,24 +365,24 @@ const schema = [
                 </span>
               </div>
               <div class="severity">
-                <b class="critical">● CRIT 3</b>
-                <b class="high">● HIGH 7</b>
-                <b class="medium">● MED 12</b>
-                <b class="low">● LOW 21</b>
+                <SeverityBadge severity="critical">3</SeverityBadge>
+                <SeverityBadge severity="high">7</SeverityBadge>
+                <SeverityBadge severity="medium">12</SeverityBadge>
+                <SeverityBadge severity="low">21</SeverityBadge>
               </div>
               <ul>
                 <li>
-                  <i class="critical">●</i>
+                  <SeverityDot severity="critical" />
                   <b>SQL injection</b>
                   <small>api/users.ts:42</small>
                 </li>
                 <li>
-                  <i class="high">●</i>
+                  <SeverityDot severity="high" />
                   <b>XSS</b>
                   <small>render.tsx:88</small>
                 </li>
                 <li>
-                  <i class="medium">●</i>
+                  <SeverityDot severity="medium" />
                   <b>weak JWT alg</b>
                   <small>auth.ts:13</small>
                 </li>
@@ -399,7 +395,7 @@ const schema = [
               </div>
             </div>
           </div>
-        </div>
+        </WindowFrame>
       </section>
 
       <section id={copy.features} class="section features">
@@ -410,13 +406,13 @@ const schema = [
         </div>
         <div class="feature-grid">
           {features.map(([key, title, text]) => (
-            <article class="feature-card window">
-              <div class="window-bar">
-                <i></i>
-                <i></i>
-                <i></i>
-                <code>nullbreach {key}</code>
-              </div>
+            <WindowFrame
+              as="article"
+              className="feature-card"
+              title={`nullbreach ${key}`}
+              padded={false}
+              interactive
+            >
               <div class="card-content">
                 <span class="feature-icon" aria-hidden="true">
                   {key === "chat" ? "▢" : key === "analyze" ? "⌗" : "⌘"}
@@ -426,17 +422,16 @@ const schema = [
                 </h3>
                 <p>{text}</p>
               </div>
-            </article>
+            </WindowFrame>
           ))}
-          <article class="stack window">
-            <div class="window-bar">
-              <i></i>
-              <i></i>
-              <i></i>
-              <code>{copy.stack}</code>
-            </div>
+          <WindowFrame
+            as="article"
+            className="stack"
+            title={copy.stack}
+            padded={false}
+          >
             <pre><span>$ cat stack.json</span>{`\n{\n  `}<b>"backend"</b>: <em>"Prisma · PostgreSQL"</em>,{`\n  `}<b>"frontend"</b>: <em>"Next.js · TypeScript"</em>,{`\n  `}<b>"ai"</b>: <em>"OpenAI API"</em>,{`\n  `}<b>"auth"</b>: <em>"JWT stateless"</em>{`\n}`}</pre>
-          </article>
+          </WindowFrame>
           <article class="technical-card">
             <span class="label">$ info --technical</span>
             <h2>{copy.technical}</h2>
@@ -447,12 +442,16 @@ const schema = [
                 </li>
               ))}
             </ul>
-            <div class="tags">
-              <span>● SQL injection</span>
-              <span>● XSS</span>
-              <span>● hardcoded secrets</span>
-              <span>● insecure error handling</span>
-            </div>
+            <TagList
+              className="tags"
+              label={es ? "Hallazgos detectados" : "Detected findings"}
+              items={[
+                "● SQL injection",
+                "● XSS",
+                "● hardcoded secrets",
+                "● insecure error handling",
+              ]}
+            />
           </article>
           <dl class="metrics">
             <div>
@@ -493,13 +492,7 @@ const schema = [
       </section>
 
       <section class="section call-to-action">
-        <div class="window">
-          <div class="window-bar">
-            <i></i>
-            <i></i>
-            <i></i>
-            <code>~/nullbreach</code>
-          </div>
+        <WindowFrame title="~/nullbreach" padded={false}>
           <div class="cta-content">
             <p class="command">
               <span>root@nullbreach</span>:~$ init
@@ -509,27 +502,26 @@ const schema = [
             </h2>
             <p>{copy.readyBody}</p>
             <div class="cta-actions">
-              <a
-                class="button primary"
+              <ButtonLink
+                size="lg"
                 href={`${productUrl}/login`}
-                target="_blank"
-                rel="noreferrer"
+                external
+                prompt
               >
-                <span aria-hidden="true">~/</span>
                 {copy.signIn}
-              </a>
-              <a
-                class="button ghost"
+              </ButtonLink>
+              <ButtonLink
+                size="lg"
+                variant="ghost"
                 href={docsUrl}
-                target="_blank"
-                rel="noreferrer"
+                external
+                prompt
               >
-                <span aria-hidden="true">~/</span>
                 {copy.apiDocs}
-              </a>
+              </ButtonLink>
             </div>
           </div>
-        </div>
+        </WindowFrame>
       </section>
 
       <section
@@ -561,61 +553,53 @@ const schema = [
       </section>
     </main>
 
-    <footer class="site-footer">
-      <div class="footer-main">
-        <div>
-          <a class="brand" href={`#${copy.home}`}>
-            <span aria-hidden="true">[</span>
-            <span class="brand-null">null</span>
-            <span class="brand-breach">breach</span>
-            <span aria-hidden="true">]</span>
-          </a>
-          <p># {copy.footer}</p>
-        </div>
-        <nav aria-label={es ? "Enlaces del producto" : "Product links"}>
-          <h2>{copy.product}</h2>
-          <a href={`#${copy.features}`}>~/{copy.features}</a>
-          <a href={`#${copy.how}`}>~/{copy.how}</a>
-          <a href={`${productUrl}/login`} target="_blank" rel="noreferrer">
-            ~/login
-          </a>
-        </nav>
-        <nav aria-label={es ? "Recursos" : "Resources"}>
-          <h2>{copy.resources}</h2>
-          <a
-            href="https://github.com/wavival/nullbreach"
-            target="_blank"
-            rel="noreferrer"
-          >
-            ~/{copy.repository.toLowerCase()}
-          </a>
-          <a href={docsUrl} target="_blank" rel="noreferrer">
-            ~/api-docs
-          </a>
-        </nav>
-      </div>
-      <div class="footer-bottom">
-        <small>
-          MIT · © {new Date().getFullYear()} NullBreach · Valentina Ramírez
-        </small>
-        <nav
-          aria-label={
-            es ? "Perfiles de Valentina Ramírez" : "Valentina Ramírez profiles"
-          }
-        >
-          <a
-            href="https://instagram.com/wavival"
-            target="_blank"
-            rel="noreferrer"
-          >
-            ~/instagram
-          </a>
-          <a href="https://www.wavival.dev" target="_blank" rel="noreferrer">
-            ~/{copy.portfolio.toLowerCase()}
-          </a>
-        </nav>
-      </div>
-    </footer>
+    <div class="footer-wrap">
+      <SiteFooter
+        brandHref={`#${copy.home}`}
+        tagline={copy.footer}
+        groups={[
+          {
+            label: es ? "Enlaces del producto" : "Product links",
+            title: copy.product,
+            links: [
+              { label: copy.features, href: `#${copy.features}` },
+              { label: copy.how, href: `#${copy.how}` },
+              { label: "login", href: `${productUrl}/login`, external: true },
+            ],
+          },
+          {
+            label: es ? "Recursos" : "Resources",
+            title: copy.resources,
+            links: [
+              {
+                label: copy.repository.toLowerCase(),
+                href: repositoryUrl,
+                external: true,
+              },
+              { label: "api-docs", href: docsUrl, external: true },
+            ],
+          },
+          {
+            label: es
+              ? "Perfiles de Valentina Ramírez"
+              : "Valentina Ramírez profiles",
+            links: [
+              {
+                label: "instagram",
+                href: "https://instagram.com/wavival",
+                external: true,
+              },
+              {
+                label: copy.portfolio.toLowerCase(),
+                href: "https://www.wavival.dev",
+                external: true,
+              },
+            ],
+          },
+        ]}
+        bottom={`MIT · © ${new Date().getFullYear()} NullBreach · Valentina Ramírez`}
+      />
+    </div>
     <script>
       window.setTimeout(() => {
         document.querySelector(".page-loader")?.classList.add("is-hidden");

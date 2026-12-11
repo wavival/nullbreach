@@ -42,7 +42,7 @@ describe("WindowFrame and Panel", () => {
         <WindowFrame title="nullbreach / scan" as="article" interactive>
           body
         </WindowFrame>
-        <WindowFrame>untitled</WindowFrame>
+        <WindowFrame padded={false}>untitled</WindowFrame>
         <Panel as="aside" command="history --recent" heading="Recent">
           list
         </Panel>

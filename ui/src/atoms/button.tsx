@@ -57,7 +57,7 @@ export function buttonClasses({
   className,
 }: Pick<CommonProps, "variant" | "size" | "fullWidth" | "className">) {
   return cn(
-    "inline-flex items-center justify-center gap-sm rounded font-mono font-medium no-underline transition-colors duration-150",
+    "inline-flex items-center justify-center gap-sm whitespace-nowrap rounded font-mono font-medium no-underline transition-colors duration-150",
     "focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary",
     "disabled:cursor-not-allowed disabled:opacity-50 aria-disabled:cursor-not-allowed aria-disabled:opacity-50",
     variantClasses[variant],

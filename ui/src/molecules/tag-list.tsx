@@ -10,7 +10,10 @@ export interface TagListProps {
 
 export function TagList({ items, label, className }: TagListProps) {
   return (
-    <ul aria-label={label} className={cn("flex flex-wrap gap-sm", className)}>
+    <ul
+      aria-label={label}
+      className={cn("m-0 flex list-none flex-wrap gap-sm p-0", className)}
+    >
       {items.map((item, index) => (
         <li key={index}>
           <Tag>{item}</Tag>

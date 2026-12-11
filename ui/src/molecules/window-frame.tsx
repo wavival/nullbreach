@@ -9,6 +9,8 @@ export interface WindowFrameProps extends Omit<
   title?: ReactNode;
   as?: "div" | "article" | "section";
   interactive?: boolean;
+  /** Set false when the body brings its own layout and spacing. */
+  padded?: boolean;
   bodyClassName?: string;
 }
 
@@ -17,6 +19,7 @@ export function WindowFrame({
   title,
   as: Tag = "div",
   interactive,
+  padded = true,
   className,
   bodyClassName,
   children,
@@ -44,7 +47,7 @@ export function WindowFrame({
           </code>
         )}
       </div>
-      <div className={cn("p-xl", bodyClassName)}>{children}</div>
+      <div className={cn(padded && "p-xl", bodyClassName)}>{children}</div>
     </Tag>
   );
 }

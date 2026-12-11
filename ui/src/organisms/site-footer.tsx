@@ -61,7 +61,7 @@ export function SiteFooter({
                 {group.title}
               </h2>
             )}
-            <ul className="flex flex-wrap gap-x-lg gap-y-sm md:flex-col">
+            <ul className="m-0 flex list-none flex-wrap gap-x-lg gap-y-sm p-0 md:flex-col">
               {group.links.map((link) => (
                 <li key={link.href}>
                   <TerminalLink

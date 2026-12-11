@@ -36,7 +36,7 @@ export function SiteHeader({
         <Brand href={brandHref} linkAs={linkAs} />
         {items.length > 0 && (
           <nav aria-label={navLabel}>
-            <ul className="flex flex-wrap items-center gap-lg">
+            <ul className="m-0 flex list-none flex-wrap items-center gap-lg p-0">
               {items.map((item) => (
                 <li key={item.href}>
                   <TerminalLink

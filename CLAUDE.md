@@ -20,7 +20,7 @@ NullBreach is a pnpm and Turborepo monorepo with an Astro landing in `page/` (`@
 - API contract: `internal/api.md`.
 - Design decisions: `DESIGN.md`.
 
-Do not reintroduce client-side AI keys or browser-managed authentication tokens. Keep the landing fully Astro and static.
+Do not reintroduce client-side AI keys or browser-managed authentication tokens. Keep the landing static: Astro pages that render `@nullbreach/ui` React components at build time only, never with a `client:*` directive.
 
 ## Runtime and commands
 
