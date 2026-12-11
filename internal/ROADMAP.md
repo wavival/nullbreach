@@ -2,7 +2,7 @@
 
 > Last updated: 2026-10-02
 
-What is pending. The detail of each change lives in [CHANGELOG.md](../CHANGELOG.md).
+What is pending. The detail of each change lives in [CHANGELOG.md](/CHANGELOG.md).
 
 ## Needs a decision from the owner
 
@@ -17,7 +17,7 @@ What is pending. The detail of each change lives in [CHANGELOG.md](../CHANGELOG.
 - [ ] Verify the email of an account created with a password before Google can link to it.
 - [ ] Invalidate open sessions when the password changes or is reset (JWT sessions are stateless today).
 - [ ] Add a content security policy to `next.config.ts` (the other security headers exist).
-- [ ] Review the `npm audit` high findings left below the CI threshold (Prisma transitive advisories and PostCSS), listed in `.codex/CHECKPOINT.md`.
+- [ ] Review the `pnpm audit` high findings left below the CI threshold (Prisma transitive advisories and PostCSS), listed in `.codex/CHECKPOINT.md`.
 
 ## Product
 
@@ -25,7 +25,7 @@ What is pending. The detail of each change lives in [CHANGELOG.md](../CHANGELOG.
 - [ ] Show stored code analyses in the workspace. They are saved in `code_analyses` but no screen or endpoint reads them; only the last ten chat entries appear in the history.
 - [ ] Let a user delete a chat entry, an analysis or the whole account. There is no delete endpoint today.
 - [ ] Add a unit test for the `503` branch of `reset-password`.
-- [ ] Run `npm run test:e2e` in CI against the deployed environments, and document what it needs.
+- [ ] Run `pnpm run test:e2e` in CI against the deployed environments, and document what it needs.
 
 ## Portfolio
 

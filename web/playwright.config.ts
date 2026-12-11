@@ -21,7 +21,7 @@ export default defineConfig({
   webServer: externalBaseURL
     ? undefined
     : {
-        command: "npm run dev",
+        command: "pnpm run dev",
         url: baseURL,
         reuseExistingServer: !process.env.CI,
       },

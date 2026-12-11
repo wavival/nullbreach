@@ -1,0 +1,19 @@
+packages:
+  - web
+  - page
+
+# Install scripts stay off, as with the former `npm ci --ignore-scripts`:
+# the Prisma client is generated explicitly by `db:generate`.
+allowBuilds:
+  "@parcel/watcher": false
+  "@prisma/client": false
+  "@prisma/engines": false
+  prisma: false
+
+# astro 7.4.14 compiles with @astrojs/compiler-rs 0.5.3, while
+# @astrojs/vite-plugin-astro 0.1.5 pulls 0.6.0 and the two disagree on script
+# ids ("Cannot find the built path for ...Landing.astro?astro&type=script").
+# 0.1.4 is the version the former npm lockfile resolved. Drop with the next
+# astro release that moves both to the same compiler.
+overrides:
+  "@astrojs/vite-plugin-astro": 0.1.4

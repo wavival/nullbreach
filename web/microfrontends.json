@@ -18,7 +18,8 @@
       "development": {
         "fallback": "nullbreach-wavivals-projects.vercel.app",
         "local": 3002
-      }
+      },
+      "packageName": "@nullbreach/web"
     }
   }
 }

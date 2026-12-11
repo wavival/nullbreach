@@ -1,0 +1,35 @@
+{
+  "$schema": "https://turborepo.com/schema.json",
+  "ui": "stream",
+  "globalDependencies": [".nvmrc", "pnpm-workspace.yaml"],
+  "globalEnv": ["NODE_ENV"],
+  "tasks": {
+    "build": {
+      "dependsOn": ["^build"],
+      "env": [
+        "DATABASE_URL",
+        "NEXTAUTH_*",
+        "OPENAI_*",
+        "GOOGLE_*",
+        "BREVO_*",
+        "NEXT_PUBLIC_*",
+        "VERCEL_*"
+      ],
+      "outputs": [
+        "dist/**",
+        ".next/**",
+        "!.next/cache/**",
+        "public/nullbreach/**"
+      ]
+    },
+    "dev": { "cache": false, "persistent": true },
+    "lint": { "outputs": [] },
+    "typecheck": { "dependsOn": ["^build"], "outputs": [] },
+    "test": { "outputs": [] },
+    "test:unit": { "outputs": [] },
+    "test:integration": { "outputs": [] },
+    "test:coverage": { "outputs": ["coverage/**"] },
+    "test:e2e": { "cache": false, "dependsOn": ["^build"] },
+    "clean": { "cache": false }
+  }
+}

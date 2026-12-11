@@ -21,20 +21,23 @@ NullBreach is an MIT-licensed application-security assistant. Its public, biling
 
 ### Public landing
 
-`apps/landing/` is a static Astro site for the public `/nullbreach` and `/nullbreach/en` routes. It contains the product overview, technical limits, author information, contact details, structured data, canonical URLs, robots directives, and sitemap.
+`page/` is a static Astro site for the public `/nullbreach` and `/nullbreach/en` routes. It contains the product overview, technical limits, author information, contact details, structured data, canonical URLs, robots directives, and sitemap.
 
 ### Authenticated product
 
-The root Next.js application owns sign-in, registration, password recovery, chat, code analysis, history, Swagger, health, API routes, authentication, and persistence. It is not indexable.
+The Next.js application in `web/` owns sign-in, registration, password recovery, chat, code analysis, history, Swagger, health, API routes, authentication, and persistence. It is not indexable.
 
 ## Architecture
 
-| Surface                       | Technology         | Responsibility                        |
-| ----------------------------- | ------------------ | ------------------------------------- |
-| `apps/landing/`               | Astro              | Static, indexable product landing     |
-| `app/`, `components/`         | Next.js App Router | Authenticated product interface       |
-| `app/api/`, `lib/`, `prisma/` | Next.js, Prisma    | API boundary, auth, AI, persistence   |
-| `.github/workflows/`          | GitHub Actions     | Quality, security, and delivery gates |
+| Component                                 | Package            | Technology         | Responsibility                        |
+| ----------------------------------------- | ------------------ | ------------------ | ------------------------------------- |
+| `page/`                                   | `@nullbreach/page` | Astro              | Static, indexable product landing     |
+| `web/app/`, `web/components/`             | `@nullbreach/web`  | Next.js App Router | Authenticated product interface       |
+| `web/app/api/`, `web/lib/`, `web/prisma/` | `@nullbreach/web`  | Next.js, Prisma    | API boundary, auth, AI, persistence   |
+| `internal/`                               |                    | Markdown           | API reference, case study, roadmap    |
+| `.github/workflows/`                      |                    | GitHub Actions     | Quality, security, and delivery gates |
+
+The repository is a pnpm workspace driven by Turborepo. Every command runs from the root, and `--filter=<package>` picks one component.
 
 The shared public contract is `https://www.wavival.dev/nullbreach`. The build publishes the Astro output as static files in the Next.js deployment, which serves the exact landing paths (`/nullbreach`, `/nullbreach/en`, sitemap, and robots) and preserves `/nullbreach/:path*` for product routes.
 
@@ -46,8 +49,8 @@ The shared public contract is `https://www.wavival.dev/nullbreach`. The build pu
 - Spanish sign in: [www.wavival.dev/nullbreach/en/login](https://www.wavival.dev/nullbreach/en/login)
 - Swagger UI: [production](https://www.wavival.dev/nullbreach/swagger) and [local](http://nullbreach.localhost:3002/nullbreach/swagger)
 - OpenAPI document: [production](https://www.wavival.dev/nullbreach/api/openapi) and [local](http://nullbreach.localhost:3002/nullbreach/api/openapi)
-- API reference: [docs/api.md](docs/api.md)
-- Case study: [docs/case-study.md](docs/case-study.md)
+- API reference: [internal/api.md](internal/api.md)
+- Case study: [internal/case-study.md](internal/case-study.md)
 - Repository: [github.com/wavival/nullbreach](https://github.com/wavival/nullbreach)
 - Crawler guidance: [robots.txt](https://www.wavival.dev/nullbreach/robots.txt), [sitemap](https://www.wavival.dev/nullbreach/sitemap-index.xml), and [llms.txt](https://www.wavival.dev/nullbreach/llms.txt)
 
@@ -63,14 +66,14 @@ The landing uses semantic landmarks, a skip link, labeled navigation, visible ke
 
 ## Case study
 
-Read the [NullBreach case study](docs/case-study.md) for the problem scope, architecture, security boundaries, and public technical resources.
+Read the [NullBreach case study](internal/case-study.md) for the problem scope, architecture, security boundaries, and public technical resources.
 
 ## Quick start
 
 ### Requirements
 
 - Node.js 24.x
-- npm 11 or newer
+- pnpm 11 (the exact version is `packageManager` in `package.json`; enable it with `corepack enable`)
 - PostgreSQL-compatible `DATABASE_URL`
 
 Google sign-in is enabled only when both `GOOGLE_CLIENT_ID` and `GOOGLE_CLIENT_SECRET` are configured. See [.env.example](.env.example) for the OAuth callback URLs.
@@ -82,31 +85,23 @@ Google sign-in is enabled only when both `GOOGLE_CLIENT_ID` and `GOOGLE_CLIENT_S
 ```bash
 git clone git@github.com:wavival/nullbreach.git
 cd nullbreach
-npm ci
-cp .env.example .env.local
-npm run db:migrate:deploy
-npm run dev
+corepack enable
+pnpm run setup
+pnpm run db:migrate
+pnpm dev
 ```
 
-Open `http://nullbreach.localhost:3002/nullbreach`.
-
-### Run the landing
-
-```bash
-npm run landing:dev
-```
-
-Open `http://nullbreach.localhost:4329/nullbreach`.
+`pnpm run setup` installs the workspace, creates `web/.env.local` from `.env.example` and installs the git hooks. `pnpm dev` starts the product on `http://nullbreach.localhost:3002/nullbreach` and the landing on `http://nullbreach.localhost:4329/nullbreach`; `pnpm dev --filter=@nullbreach/page` runs only the landing. `pnpm run help` lists every command.
 
 ## Quality and security
 
 ```bash
-npm run verify
-npm run test:e2e
-npm audit --audit-level=critical
+pnpm run verify
+pnpm run test:e2e
+pnpm audit --audit-level=critical
 ```
 
-`npm run verify` includes Astro checks and build, Next.js validation and build, Prisma validation, TypeScript, formatting, linting, and unit coverage. Playwright tests the authenticated product separately.
+`pnpm run verify` includes Astro checks and build, Next.js validation and build, Prisma validation, TypeScript, formatting, linting, and unit coverage. Playwright tests the authenticated product separately.
 
 Read [SECURITY.md](SECURITY.md) before reporting a vulnerability. The landing must remain static and free of secrets; the product reads runtime secrets only from server-side environment variables documented in [.env.example](.env.example).
 

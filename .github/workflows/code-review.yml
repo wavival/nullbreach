@@ -21,7 +21,7 @@ jobs:
         run: |
           issues=""
           if git ls-files | grep -Ev '(^|/)\.env\.example$' | grep -Eq '(^|/)\.env($|\.)'; then issues="$issues\n- A tracked .env file was found."; fi
-          if rg -n '(OPENAI_API_KEY|NEXTAUTH_SECRET|DATABASE_URL)\s*=\s*["'"'"'][^$][^"'"'"']+' --glob '!*.example' --glob '!package-lock.json' .; then issues="$issues\n- Potential hard-coded secret or connection value found."; fi
+          if rg -n '(OPENAI_API_KEY|NEXTAUTH_SECRET|DATABASE_URL)\s*=\s*["'"'"'][^$][^"'"'"']+' --glob '!*.example' --glob '!pnpm-lock.yaml' .; then issues="$issues\n- Potential hard-coded secret or connection value found."; fi
           if [ -z "$issues" ]; then issues="\n- No static security or environment exposure findings."; fi
           printf 'body<<EOF\n%s\nEOF\n' "$issues" >> "$GITHUB_OUTPUT"
           if [ "$issues" != "\n- No static security or environment exposure findings." ]; then

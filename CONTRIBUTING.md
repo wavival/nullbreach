@@ -7,7 +7,7 @@ Thank you for contributing. This process keeps changes secure, traceable, and de
 ## Prerequisites
 
 - Node.js 24.x
-- npm 11 or newer
+- pnpm 11, enabled with `corepack enable`
 - Access to the existing Prisma Postgres resource, or a compatible local PostgreSQL database
 - An OpenAI API key for live AI flows
 
@@ -17,14 +17,13 @@ Thank you for contributing. This process keeps changes secure, traceable, and de
 git clone git@github.com:wavival/nullbreach.git
 cd nullbreach
 nvm use
-npm ci
-npm run prepare
-cp .env.example .env.local
-npm run db:migrate:deploy
-npm run landing:check
+corepack enable
+pnpm run setup
+pnpm run db:migrate
+pnpm run typecheck
 ```
 
-Replace the safe placeholders in `.env.local` with local-only credentials. Never commit that file.
+Replace the safe placeholders in `web/.env.local` with local-only credentials. Never commit that file.
 
 ## Branches
 
@@ -61,10 +60,12 @@ Do not use em dashes in commit headers or generated documentation. Local hooks a
 Run the complete local gate before opening a pull request:
 
 ```bash
-npm run verify
-npm run test:e2e
-npm audit --audit-level=critical
+pnpm run verify
+pnpm run test:e2e
+pnpm audit --audit-level=critical
 ```
+
+`pnpm run check` runs the same lint, format, typecheck and affected tests as the CI gate and is the quick check before every push.
 
 Review the full diff for accidental credentials, generated files, dead code, stale documentation, and unrelated changes.
 
@@ -84,15 +85,15 @@ The `stg` and `main` branches are permanent and must never be deleted.
 Create a new migration for every schema change:
 
 ```bash
-npx prisma migrate dev --name short-description
-npm run db:validate
+pnpm --filter @nullbreach/web exec prisma migrate dev --name short-description
+pnpm run db:validate
 ```
 
 Never rewrite an applied migration. Deployment workflows run `prisma migrate deploy` before publishing the new artifact.
 
 ## API changes
 
-Update [docs/api.md](docs/api.md) whenever a route, method, authentication rule, request body, response body, limit, or status code changes. Update `.env.example`, README, CLAUDE, AGENTS, and DESIGN when their documented contract changes. Changes to `apps/landing/` must pass `npm run landing:check` and remain static, accessible, and indexable.
+Update [internal/api.md](internal/api.md) whenever a route, method, authentication rule, request body, response body, limit, or status code changes. Update `.env.example`, README, CLAUDE, AGENTS, and DESIGN when their documented contract changes. Changes to `page/` must pass `pnpm run typecheck --filter=@nullbreach/page` and remain static, accessible, and indexable.
 
 ## Security reports
 

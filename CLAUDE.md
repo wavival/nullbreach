@@ -8,33 +8,32 @@
 
 ## Product and architecture
 
-NullBreach is a monorepo with an Astro landing in `apps/landing/` and a Next.js App Router product at the repository root. The landing is static and indexable; the product owns authenticated UI and APIs.
+NullBreach is a pnpm and Turborepo monorepo with an Astro landing in `page/` (`@nullbreach/page`) and a Next.js App Router product in `web/` (`@nullbreach/web`). The landing is static and indexable; the product owns authenticated UI and APIs.
 
-- UI and routes: `app/` and `components/`.
-- Public landing: `apps/landing/`, including bilingual SEO-facing content, sitemap, robots directives, and structured data.
+- UI and routes: `web/app/` and `web/components/`.
+- Public landing: `page/`, including bilingual SEO-facing content, sitemap, robots directives, and structured data.
 - Authentication: NextAuth Credentials and optional Google OAuth with JWT sessions in HTTP-only cookies.
-- Data: Prisma ORM with separate Vercel Marketplace Prisma Postgres resources for production (`prisma-postgres-amber-crystal`) and staging (`nullbreach-stg-postgres`), with the schema in `prisma/schema.prisma`.
+- Data: Prisma ORM with separate Vercel Marketplace Prisma Postgres resources for production (`prisma-postgres-amber-crystal`) and staging (`nullbreach-stg-postgres`), with the schema in `web/prisma/schema.prisma`.
 - AI: the OpenAI SDK is used only by server-side modules and route handlers.
 - Email: Brevo is used server-side for password-reset messages when its production variables are configured.
-- Tests: Jest in `__tests__/unit` and Playwright in `__tests__/e2e`.
-- API contract: `docs/api.md`.
+- Tests: Jest in `web/__tests__/unit` and Playwright in `web/__tests__/e2e`.
+- API contract: `internal/api.md`.
 - Design decisions: `DESIGN.md`.
 
 Do not reintroduce client-side AI keys or browser-managed authentication tokens. Keep the landing fully Astro and static.
 
 ## Runtime and commands
 
-Use Node.js 24.x and npm 11 or newer.
+Use Node.js 24.x and pnpm 11 (`packageManager`, enabled with Corepack). Every command runs from the root; `pnpm run help` lists them and `--filter=@nullbreach/<web|page>` picks one component.
 
 ```bash
-npm ci
-npm run prepare
-npm run verify
-npm run test:e2e
-npm run landing:dev
+pnpm run setup
+pnpm run verify
+pnpm run test:e2e
+pnpm dev
 ```
 
-Use `npm run db:migrate:deploy` for committed migrations. Create schema changes with a new Prisma migration and never edit a migration already applied to a shared environment.
+Use `pnpm run db:migrate` for committed migrations. Local secrets live in `web/.env.local`. Create schema changes with a new Prisma migration and never edit a migration already applied to a shared environment.
 
 ## Conventions
 
@@ -65,7 +64,7 @@ Only two deployable environments are used:
 
 Automatic Git deployments are disabled in `vercel.json`. GitHub Actions performs all builds, migrations, deployments, health checks, and deployed E2E tests. Do not deploy `dev`, feature branches, Renovate branches, or previews from branches other than `stg`.
 
-The Next.js product is a child microfrontend of `wavival-dev` at `/nullbreach/:path*`. The build publishes the Astro landing and its crawl assets at `/nullbreach` and `/nullbreach/en`; the product owns nested routes. Keep the parent routing contract, `lib/paths.ts`, Next.js rewrites, NextAuth configuration, browser links, and API requests synchronized.
+The Next.js product is a child microfrontend of `wavival-dev` at `/nullbreach/:path*`. The `web` build copies the `page` build (`web/scripts/publish-landing.mjs`) and publishes the Astro landing and its crawl assets at `/nullbreach` and `/nullbreach/en`; the product owns nested routes. Keep the parent routing contract, `web/lib/paths.ts`, Next.js rewrites, NextAuth configuration, browser links, and API requests synchronized.
 
 Public indexing is limited to the Astro Spanish and English landing routes. The Next.js product is noindex and must not add authenticated routes to a sitemap.
 
