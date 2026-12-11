@@ -1,5 +1,8 @@
 import type { Meta, StoryObj } from "@storybook/react-vite";
 import { Input } from "@/atoms/input";
+import { Notice } from "@/atoms/notice";
+import { Textarea } from "@/atoms/textarea";
+import { OutputBlock } from "@/molecules/output-block";
 import { SeverityBadge } from "@/atoms/severity-badge";
 import { FormField, describedBy } from "@/molecules/form-field";
 import { Panel } from "@/molecules/panel";
@@ -63,5 +66,17 @@ export const Field: Story = {
 export const Tags: Story = {
   render: () => (
     <TagList label="Detected issues" items={["● SQL injection", "● XSS"]} />
+  ),
+};
+
+export const Analyzer: Story = {
+  render: () => (
+    <div className="flex max-w-xl flex-col gap-md">
+      <label htmlFor="story-code">Source code</label>
+      <Textarea id="story-code" code rows={4} defaultValue="eval(input)" />
+      <Notice tone="error">Code is required.</Notice>
+      <Notice>Analysis queued.</Notice>
+      <OutputBlock>Critical: eval of untrusted input.</OutputBlock>
+    </div>
   ),
 };

@@ -1,8 +1,9 @@
 import type { Metadata } from "next";
 import type { Viewport } from "next";
 import { Analytics } from "@vercel/analytics/next";
+import { SkipLink } from "@nullbreach/ui";
 import "./globals.css";
-import Providers from "./providers";
+import Providers from "@/app/providers";
 
 export const metadata: Metadata = {
   metadataBase: new URL("https://www.wavival.dev"),
@@ -29,9 +30,7 @@ export default function RootLayout({
   return (
     <html lang="es">
       <body>
-        <a className="skip-link" href="#main">
-          Skip to content
-        </a>
+        <SkipLink />
         <Providers>{children}</Providers>
         <Analytics />
       </body>

@@ -4,8 +4,22 @@ import { FormEvent, useState } from "react";
 import { signIn } from "next-auth/react";
 import { useRouter } from "next/navigation";
 import { appPath } from "@/lib/paths";
-import GoogleMark from "@/components/GoogleMark";
-import PasswordInput from "@/components/PasswordInput";
+import {
+  Brand,
+  Button,
+  ButtonLink,
+  FormField,
+  GoogleMark,
+  Input,
+  Notice,
+  Panel,
+  PasswordInput,
+  Prompt,
+  SiteFooter,
+} from "@nullbreach/ui";
+
+const REPOSITORY_URL = "https://github.com/wavival/nullbreach";
+const API_DOCS_URL = `${REPOSITORY_URL}/blob/dev/internal/api.md`;
 
 type LoginFormProps = { locale: "en" | "es"; googleEnabled: boolean };
 
@@ -28,6 +42,8 @@ const copy = {
     api: "API docs",
     language: "ES",
     languageLabel: "Cambiar a español",
+    showPassword: "Show password",
+    hidePassword: "Hide password",
   },
   es: {
     title: "Bienvenida de nuevo",
@@ -47,6 +63,8 @@ const copy = {
     api: "Documentación API",
     language: "EN",
     languageLabel: "Switch to English",
+    showPassword: "Mostrar contraseña",
+    hidePassword: "Ocultar contraseña",
   },
 } as const;
 
@@ -93,125 +111,101 @@ export default function LoginForm({ locale, googleEnabled }: LoginFormProps) {
   }
 
   return (
-    <main className="landing min-h-screen p-6">
+    <main className="grid-backdrop p-6">
       <div className="mx-auto flex min-h-[calc(100vh-3rem)] w-full max-w-[28rem] flex-col">
-        <header className="flex items-center justify-between border-b border-border py-4 font-mono text-body-sm">
-          <a className="text-foreground" href={appPath("/")}>
-            <span className="text-primary">[</span>
-            <span className="text-primary">null</span>breach
-            <span className="text-primary">]</span>
-          </a>
+        <header className="flex items-center justify-between border-b border-border py-4">
+          <Brand href={appPath("/")} size="sm" />
           <nav
             aria-label={
               locale === "es" ? "Navegación del login" : "Login navigation"
             }
           >
-            <a
-              className="rounded border border-border px-2 py-1 text-foreground transition-colors hover:border-primary hover:text-primary focus:outline-none focus:ring-2 focus:ring-primary"
+            <ButtonLink
+              variant="outline"
+              size="sm"
               href={locale === "es" ? appPath("/login") : appPath("/en/login")}
               aria-label={text.languageLabel}
             >
               {text.language}
-            </a>
+            </ButtonLink>
           </nav>
         </header>
         <div className="flex flex-1 flex-col justify-center py-8">
-          <form
-            onSubmit={submit}
-            className="w-full space-y-4 rounded-lg border border-border bg-surface/90 p-6 shadow-large"
-          >
-            <p className="font-mono text-body-sm text-primary">
-              root@nullbreach:~$ auth login
-            </p>
-            <h1 className="font-mono text-h2">{text.title}</h1>
-            <label className="block text-sm" htmlFor="login-email">
-              {text.email}
-              <input
-                id="login-email"
-                required
-                name="email"
-                type="email"
-                autoComplete="email"
-                className="mt-1 w-full rounded border border-border bg-surface-alt p-2 text-foreground outline-none focus:border-primary"
-              />
-            </label>
-            <PasswordInput
-              required
-              name="password"
-              label={text.password}
-              minLength={8}
-              autoComplete="current-password"
-            />
-            <a
-              className="block text-right text-body-sm text-primary"
-              href={localizedPath("/forgot-password")}
-            >
-              {text.forgot}
-            </a>
-            {error && (
-              <p className="text-sm text-red-400" role="alert">
-                {error}
-              </p>
-            )}
-            <button
-              disabled={loading}
-              className="primary-btn w-full justify-center p-2 disabled:opacity-50"
-            >
-              {loading ? text.signingIn : text.signIn}
-            </button>
-            <button
-              type="button"
-              disabled={!googleEnabled || loading || googleLoading}
-              onClick={googleLogin}
-              title={googleEnabled ? undefined : text.googleUnavailable}
-              className="flex w-full items-center justify-center gap-sm rounded border border-border p-2 font-mono text-body-sm text-foreground transition-colors hover:border-primary hover:text-primary disabled:cursor-not-allowed disabled:opacity-50"
-            >
-              <GoogleMark />{" "}
-              {googleEnabled ? text.google : text.googleUnavailable}
-            </button>
-            <p className="text-body-sm text-foreground-muted">
-              {text.newHere}{" "}
-              <a className="text-primary" href={localizedPath("/register")}>
-                {text.createAccount}
+          <Panel as="div">
+            <form onSubmit={submit} className="space-y-4">
+              <Prompt user="root@nullbreach">auth login</Prompt>
+              <h1 className="font-mono text-h2">{text.title}</h1>
+              <FormField id="login-email" label={text.email}>
+                <Input
+                  id="login-email"
+                  required
+                  name="email"
+                  type="email"
+                  autoComplete="email"
+                />
+              </FormField>
+              <FormField id="login-password" label={text.password}>
+                <PasswordInput
+                  id="login-password"
+                  required
+                  name="password"
+                  minLength={8}
+                  autoComplete="current-password"
+                  showLabel={text.showPassword}
+                  hideLabel={text.hidePassword}
+                />
+              </FormField>
+              <a
+                className="block text-right text-body-sm text-primary"
+                href={localizedPath("/forgot-password")}
+              >
+                {text.forgot}
               </a>
-            </p>
-          </form>
-          <a
-            className="mt-4 inline-flex w-full items-center justify-center rounded border border-border px-3 py-2 font-mono text-body-sm text-foreground transition-colors hover:border-primary hover:text-primary focus:outline-none focus:ring-2 focus:ring-primary focus:ring-offset-2 focus:ring-offset-surface"
+              {error && <Notice tone="error">{error}</Notice>}
+              <Button type="submit" fullWidth disabled={loading}>
+                {loading ? text.signingIn : text.signIn}
+              </Button>
+              <Button
+                variant="outline"
+                fullWidth
+                icon={<GoogleMark />}
+                disabled={!googleEnabled || loading || googleLoading}
+                onClick={googleLogin}
+                title={googleEnabled ? undefined : text.googleUnavailable}
+              >
+                {googleEnabled ? text.google : text.googleUnavailable}
+              </Button>
+              <p className="text-body-sm text-foreground-muted">
+                {text.newHere}{" "}
+                <a className="text-primary" href={localizedPath("/register")}>
+                  {text.createAccount}
+                </a>
+              </p>
+            </form>
+          </Panel>
+          <ButtonLink
+            variant="outline"
+            fullWidth
+            className="mt-4"
             href={appPath("/")}
           >
             {text.backHome}
-          </a>
+          </ButtonLink>
         </div>
-        <footer className="flex flex-wrap items-center justify-between gap-3 border-t border-border py-4 text-body-sm text-foreground-muted">
-          <span>© 2026 NullBreach</span>
-          <nav
-            aria-label={
-              locale === "es" ? "Enlaces secundarios" : "Secondary links"
-            }
-            className="flex gap-4"
-          >
-            <a
-              className="hover:text-primary"
-              href="https://github.com/wavival/nullbreach"
-              target="_blank"
-              rel="noreferrer"
-            >
-              GitHub
-            </a>
-            <a
-              className="hover:text-primary"
-              href="https://github.com/wavival/nullbreach/blob/dev/docs/api.md"
-              target="_blank"
-              rel="noreferrer"
-            >
-              {text.api}
-            </a>
-            <a className="hover:text-primary" href={appPath("/")}>
-              {text.landing}
-            </a>
-          </nav>
-        </footer>
+        <SiteFooter
+          groups={[
+            {
+              label:
+                locale === "es" ? "Enlaces secundarios" : "Secondary links",
+              links: [
+                { label: "github", href: REPOSITORY_URL, external: true },
+                { label: text.api, href: API_DOCS_URL, external: true },
+                { label: text.landing, href: appPath("/") },
+              ],
+            },
+          ]}
+          bottom="© 2026 NullBreach"
+        />
       </div>
     </main>
   );

@@ -4,7 +4,10 @@ import { describe, expect, it } from "vitest";
 import {
   FormField,
   Input,
+  Notice,
+  OutputBlock,
   Panel,
+  Textarea,
   SiteFooter,
   SiteHeader,
   TagList,
@@ -125,5 +128,25 @@ describe("SiteFooter", () => {
   it("renders without tagline or bottom", () => {
     const html = renderToStaticMarkup(<SiteFooter groups={[]} />);
     expect(html).toContain("<footer");
+  });
+});
+
+describe("Textarea, Notice and OutputBlock", () => {
+  it("render with roles and code styling", () => {
+    render(
+      <>
+        <label htmlFor="code">Code</label>
+        <Textarea id="code" code />
+        <Textarea aria-label="Plain" />
+        <Notice tone="error">Bad input</Notice>
+        <Notice>Sent</Notice>
+        <OutputBlock>result</OutputBlock>
+      </>,
+    );
+    expect(screen.getByLabelText("Code").className).toContain("font-mono");
+    expect(screen.getByLabelText("Plain").className).not.toContain("font-mono");
+    expect(screen.getByRole("alert")).toHaveTextContent("Bad input");
+    expect(screen.getByRole("status")).toHaveTextContent("Sent");
+    expect(screen.getByText("result")).toBeVisible();
   });
 });

@@ -5,8 +5,16 @@ import { useRouter } from "next/navigation";
 import { FormEvent, useState } from "react";
 import { appPath } from "@/lib/paths";
 import { signIn } from "next-auth/react";
-import PasswordInput from "@/components/PasswordInput";
-import GoogleMark from "@/components/GoogleMark";
+import {
+  Button,
+  FormField,
+  GoogleMark,
+  Input,
+  Notice,
+  Panel,
+  PasswordInput,
+  Prompt,
+} from "@nullbreach/ui";
 
 export default function RegisterPage() {
   const router = useRouter();
@@ -36,66 +44,59 @@ export default function RegisterPage() {
   return (
     <main
       id="main"
-      className="landing grid min-h-screen place-items-center p-6"
+      className="grid-backdrop grid min-h-screen place-items-center p-6"
     >
-      <form
-        onSubmit={submit}
-        className="w-full max-w-[28rem] space-y-4 rounded-lg border border-border bg-surface/90 p-6 shadow-large"
-      >
-        <p className="font-mono text-body-sm text-primary">
-          root@nullbreach:~$ auth register
-        </p>
-        <h1 className="font-mono text-h2">Create account</h1>
-        <label className="block text-sm" htmlFor="register-email">
-          Email
-          <input
-            id="register-email"
-            required
-            name="email"
-            type="email"
-            autoComplete="email"
-            className="mt-1 w-full rounded border border-border bg-surface-alt p-2 text-foreground outline-none focus:border-primary"
-          />
-        </label>
-        <PasswordInput
-          required
-          name="password"
-          label="Password"
-          minLength={8}
-          autoComplete="new-password"
-        />
-        <PasswordInput
-          required
-          name="confirmPassword"
-          label="Confirm password"
-          minLength={8}
-          autoComplete="new-password"
-        />
-        {error && (
-          <p className="text-sm text-red-400" role="alert">
-            {error}
+      <Panel as="div" className="w-full max-w-[28rem]">
+        <form onSubmit={submit} className="space-y-4">
+          <Prompt user="root@nullbreach">auth register</Prompt>
+          <h1 className="font-mono text-h2">Create account</h1>
+          <FormField id="register-email" label="Email">
+            <Input
+              id="register-email"
+              required
+              name="email"
+              type="email"
+              autoComplete="email"
+            />
+          </FormField>
+          <FormField id="register-password" label="Password">
+            <PasswordInput
+              id="register-password"
+              required
+              name="password"
+              minLength={8}
+              autoComplete="new-password"
+            />
+          </FormField>
+          <FormField id="register-confirm" label="Confirm password">
+            <PasswordInput
+              id="register-confirm"
+              required
+              name="confirmPassword"
+              minLength={8}
+              autoComplete="new-password"
+            />
+          </FormField>
+          {error && <Notice tone="error">{error}</Notice>}
+          <Button type="submit" fullWidth disabled={loading}>
+            {loading ? "Creating…" : "Create account"}
+          </Button>
+          <Button
+            variant="outline"
+            fullWidth
+            icon={<GoogleMark />}
+            onClick={googleRegister}
+          >
+            Continue with Google
+          </Button>
+          <p className="text-body-sm text-foreground-muted">
+            Already registered?{" "}
+            <Link className="text-primary" href={appPath("/login")}>
+              Sign in
+            </Link>
           </p>
-        )}
-        <button
-          disabled={loading}
-          className="primary-btn w-full justify-center p-2 disabled:opacity-50"
-        >
-          {loading ? "Creating…" : "Create account"}
-        </button>
-        <button
-          type="button"
-          onClick={googleRegister}
-          className="flex w-full items-center justify-center gap-sm rounded border border-border p-2 font-mono text-body-sm text-foreground transition-colors hover:border-primary hover:text-primary"
-        >
-          <GoogleMark /> Continue with Google
-        </button>
-        <p className="text-body-sm text-foreground-muted">
-          Already registered?{" "}
-          <Link className="text-primary" href={appPath("/login")}>
-            Sign in
-          </Link>
-        </p>
-      </form>
+        </form>
+      </Panel>
     </main>
   );
 }

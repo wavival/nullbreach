@@ -143,6 +143,9 @@ importers:
 
   web:
     dependencies:
+      '@nullbreach/ui':
+        specifier: workspace:^0.1.0
+        version: link:../ui
       '@prisma/client':
         specifier: 6.12.0
         version: 6.12.0(prisma@6.12.0(typescript@5.9.3))(typescript@5.9.3)

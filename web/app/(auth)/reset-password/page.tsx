@@ -3,7 +3,14 @@
 import Link from "next/link";
 import { FormEvent, useState } from "react";
 import { appPath } from "@/lib/paths";
-import PasswordInput from "@/components/PasswordInput";
+import {
+  Button,
+  FormField,
+  Notice,
+  Panel,
+  PasswordInput,
+  Prompt,
+} from "@nullbreach/ui";
 
 export default function ResetPasswordPage() {
   const [token] = useState(() =>
@@ -31,54 +38,46 @@ export default function ResetPasswordPage() {
   return (
     <main
       id="main"
-      className="landing grid min-h-screen place-items-center p-6"
+      className="grid-backdrop grid min-h-screen place-items-center p-6"
     >
-      <form
-        onSubmit={submit}
-        className="w-full max-w-[28rem] space-y-4 rounded-lg border border-border bg-surface/90 p-6 shadow-large"
-      >
-        <p className="font-mono text-body-sm text-primary">
-          root@nullbreach:~$ auth reset --apply
-        </p>
-        <h1 className="font-mono text-h2">Choose a new password</h1>
-        <PasswordInput
-          required
-          name="password"
-          label="New password"
-          minLength={8}
-          autoComplete="new-password"
-          value={password}
-          onChange={(event) => setPassword(event.target.value)}
-          placeholder="New password"
-        />
-        <PasswordInput
-          required
-          name="confirmPassword"
-          label="Confirm password"
-          minLength={8}
-          autoComplete="new-password"
-          value={confirm}
-          onChange={(event) => setConfirm(event.target.value)}
-          placeholder="Confirm password"
-        />
-        {message && (
-          <p className="text-body-sm text-foreground-muted" role="status">
-            {message}
-          </p>
-        )}
-        <button
-          disabled={loading || !token}
-          className="primary-btn w-full justify-center p-2 disabled:opacity-50"
-        >
-          {loading ? "Updating…" : "Update password"}
-        </button>
-        <Link
-          className="block text-center text-body-sm text-primary"
-          href={appPath("/login")}
-        >
-          Back to sign in
-        </Link>
-      </form>
+      <Panel as="div" className="w-full max-w-[28rem]">
+        <form onSubmit={submit} className="space-y-4">
+          <Prompt user="root@nullbreach">auth reset --apply</Prompt>
+          <h1 className="font-mono text-h2">Choose a new password</h1>
+          <FormField id="reset-password" label="New password">
+            <PasswordInput
+              id="reset-password"
+              required
+              name="password"
+              minLength={8}
+              autoComplete="new-password"
+              value={password}
+              onChange={(event) => setPassword(event.target.value)}
+            />
+          </FormField>
+          <FormField id="reset-confirm" label="Confirm password">
+            <PasswordInput
+              id="reset-confirm"
+              required
+              name="confirmPassword"
+              minLength={8}
+              autoComplete="new-password"
+              value={confirm}
+              onChange={(event) => setConfirm(event.target.value)}
+            />
+          </FormField>
+          {message && <Notice>{message}</Notice>}
+          <Button type="submit" fullWidth disabled={loading || !token}>
+            {loading ? "Updating…" : "Update password"}
+          </Button>
+          <Link
+            className="block text-center text-body-sm text-primary"
+            href={appPath("/login")}
+          >
+            Back to sign in
+          </Link>
+        </form>
+      </Panel>
     </main>
   );
 }

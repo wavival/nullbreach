@@ -1,3 +1,5 @@
+"use client";
+
 import { forwardRef, useState } from "react";
 import { cn } from "@/lib/cn";
 import { inputClasses, type InputProps } from "@/atoms/input";

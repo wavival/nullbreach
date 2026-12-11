@@ -10,7 +10,7 @@
 
 NullBreach is a pnpm and Turborepo monorepo with an Astro landing in `page/` (`@nullbreach/page`) and a Next.js App Router product in `web/` (`@nullbreach/web`). The landing is static and indexable; the product owns authenticated UI and APIs.
 
-- UI and routes: `web/app/` and `web/components/`.
+- UI and routes: `web/app/` and `web/components/`, composed only from the `@nullbreach/ui` design system in `ui/` (tokens, Tailwind v4 theme, React components, Storybook on port 6025). A missing component is added to `ui/`, never styled locally.
 - Public landing: `page/`, including bilingual SEO-facing content, sitemap, robots directives, and structured data.
 - Authentication: NextAuth Credentials and optional Google OAuth with JWT sessions in HTTP-only cookies.
 - Data: Prisma ORM with separate Vercel Marketplace Prisma Postgres resources for production (`prisma-postgres-amber-crystal`) and staging (`nullbreach-stg-postgres`), with the schema in `web/prisma/schema.prisma`.

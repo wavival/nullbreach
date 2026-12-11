@@ -32,12 +32,13 @@ The Next.js application in `web/` owns sign-in, registration, password recovery,
 | Component                                 | Package            | Technology         | Responsibility                        |
 | ----------------------------------------- | ------------------ | ------------------ | ------------------------------------- |
 | `page/`                                   | `@nullbreach/page` | Astro              | Static, indexable product landing     |
+| `ui/`                                     | `@nullbreach/ui`   | React, Tailwind v4 | Design system: tokens and components  |
 | `web/app/`, `web/components/`             | `@nullbreach/web`  | Next.js App Router | Authenticated product interface       |
 | `web/app/api/`, `web/lib/`, `web/prisma/` | `@nullbreach/web`  | Next.js, Prisma    | API boundary, auth, AI, persistence   |
 | `internal/`                               |                    | Markdown           | API reference, case study, roadmap    |
 | `.github/workflows/`                      |                    | GitHub Actions     | Quality, security, and delivery gates |
 
-The repository is a pnpm workspace driven by Turborepo. Every command runs from the root, and `--filter=<package>` picks one component.
+The repository is a pnpm workspace driven by Turborepo. `web` and `page` build their interface only from `@nullbreach/ui` (`pnpm --filter @nullbreach/ui dev` opens its Storybook on port 6025). Every command runs from the root, and `--filter=<package>` picks one component.
 
 The shared public contract is `https://www.wavival.dev/nullbreach`. The build publishes the Astro output as static files in the Next.js deployment, which serves the exact landing paths (`/nullbreach`, `/nullbreach/en`, sitemap, and robots) and preserves `/nullbreach/:path*` for product routes.
 

@@ -1,15 +1,17 @@
 "use client";
 
 import { signOut } from "next-auth/react";
+import { Button } from "@nullbreach/ui";
 import { appPath } from "@/lib/paths";
 
 export default function LogoutButton() {
   return (
-    <button
+    <Button
+      variant="outline"
+      size="sm"
       onClick={() => signOut({ callbackUrl: appPath("/login") })}
-      className="terminal-link rounded border border-border px-3 py-1.5 text-body-sm hover:border-primary"
     >
       Sign out
-    </button>
+    </Button>
   );
 }

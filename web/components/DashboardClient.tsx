@@ -2,8 +2,8 @@
 
 import { useEffect, useState } from "react";
 import { appPath } from "@/lib/paths";
-import ChatInterface, { type ChatEntry } from "./ChatInterface";
-import HistorySidebar from "./HistorySidebar";
+import ChatInterface, { type ChatEntry } from "@/components/ChatInterface";
+import HistorySidebar from "@/components/HistorySidebar";
 
 export default function DashboardClient() {
   const [history, setHistory] = useState<ChatEntry[]>([]);

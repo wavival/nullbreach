@@ -1,15 +1,22 @@
-import Link from "next/link";
+import { ButtonLink, Prompt } from "@nullbreach/ui";
+import NextLink from "@/components/NextLink";
 import { appPath } from "@/lib/paths";
 
 export default function NotFound() {
   return (
-    <main className="grid min-h-screen place-items-center p-6 text-center">
+    <main className="grid-backdrop grid place-items-center p-6 text-center">
       <div>
-        <p className="text-sm font-semibold text-primary">404</p>
-        <h1 className="mt-2 text-3xl font-bold">Page not found</h1>
-        <Link className="mt-6 inline-block text-primary" href={appPath("/")}>
-          Return home
-        </Link>
+        <Prompt>404</Prompt>
+        <h1 className="mt-2 font-mono text-h2">Page not found</h1>
+        <ButtonLink
+          className="mt-6"
+          variant="ghost"
+          prompt
+          href={appPath("/")}
+          linkAs={NextLink}
+        >
+          home
+        </ButtonLink>
       </div>
     </main>
   );

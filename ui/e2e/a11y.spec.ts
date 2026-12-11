@@ -15,6 +15,7 @@ const STORIES = [
   "molecules-windowframe--panel-with-history",
   "molecules-windowframe--field",
   "molecules-windowframe--tags",
+  "molecules-windowframe--analyzer",
   "organisms-siteheader--header",
   "organisms-siteheader--footer",
 ];
