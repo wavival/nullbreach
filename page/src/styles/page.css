@@ -4,4 +4,4 @@
  */
 @layer landing, theme, base, components, utilities;
 @import "@nullbreach/ui/styles.css";
-@import "./global.css" layer(landing);
+@import "@/styles/global.css" layer(landing);
