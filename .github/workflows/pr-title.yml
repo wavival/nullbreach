@@ -17,4 +17,4 @@ jobs:
     with:
       runner-label: ubuntu-latest
       config-file: commitlint.config.cjs
-      install-dependencies: true
+      install-dependencies: false

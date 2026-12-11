@@ -1,0 +1,87 @@
+/*
+ * Tailwind v4 mapping of the foundation tokens. A Tailwind v4 consumer imports
+ * tokens.css and this file; the utility names are the ones web already uses.
+ */
+@theme {
+  --breakpoint-sm: 480px;
+  --breakpoint-md: 640px;
+  --breakpoint-lg: 1024px;
+  --breakpoint-xl: 1280px;
+  --breakpoint-2xl: 1536px;
+
+  --color-primary: var(--nb-color-primary);
+  --color-primary-foreground: var(--nb-color-primary-on);
+  --color-primary-hover: var(--nb-color-primary-hover);
+  --color-primary-active: var(--nb-color-primary-active);
+  --color-secondary: var(--nb-color-secondary);
+  --color-secondary-foreground: var(--nb-color-ink);
+  --color-secondary-hover: var(--nb-color-secondary-hover);
+  --color-secondary-active: var(--nb-color-secondary-active);
+  --color-neutral: var(--nb-color-subtle);
+  --color-bg: var(--nb-color-bg);
+  --color-bg-deep: var(--nb-color-bg-deep);
+  --color-surface: var(--nb-color-surface);
+  --color-surface-alt: var(--nb-color-surface-alt);
+  --color-foreground: var(--nb-color-ink);
+  --color-foreground-muted: var(--nb-color-muted);
+  --color-foreground-subtle: var(--nb-color-subtle);
+  --color-border: var(--nb-color-border);
+  --color-danger: var(--nb-color-danger);
+  --color-success: var(--nb-color-success);
+  --color-severity-critical: var(--nb-color-severity-critical);
+  --color-severity-high: var(--nb-color-severity-high);
+  --color-severity-medium: var(--nb-color-severity-medium);
+  --color-severity-low: var(--nb-color-severity-low);
+
+  /*
+   * These names shadow the container scale in max-w-*: max-w-xl is 24px,
+   * not 36rem. Use max-w-[<size>] for widths, or max-w-7xl and up.
+   */
+  --spacing-xs: var(--nb-space-xs);
+  --spacing-sm: var(--nb-space-sm);
+  --spacing-md: var(--nb-space-md);
+  --spacing-lg: var(--nb-space-lg);
+  --spacing-xl: var(--nb-space-xl);
+  --spacing-2xl: var(--nb-space-2xl);
+  --spacing-3xl: var(--nb-space-3xl);
+  --spacing-4xl: var(--nb-space-4xl);
+  --spacing-navbar: var(--nb-space-4xl);
+
+  --radius-xs: var(--nb-radius);
+  --radius-sm: var(--nb-radius);
+  --radius-md: var(--nb-radius);
+  --radius-lg: var(--nb-radius);
+  --radius-xl: var(--nb-radius);
+
+  --shadow-medium: var(--nb-shadow-medium);
+  --shadow-large: var(--nb-shadow-large);
+  --shadow-glow: var(--nb-shadow-glow);
+
+  --font-sans: var(--nb-font-sans);
+  --font-headline: var(--nb-font-sans);
+  --font-mono: var(--nb-font-mono);
+
+  --text-h2: var(--nb-text-h2);
+  --text-h2--line-height: 1.2;
+  --text-h2--letter-spacing: -0.3px;
+  --text-h2--font-weight: 700;
+  --text-h3: var(--nb-text-h3);
+  --text-h3--line-height: 1.3;
+  --text-h3--font-weight: 600;
+  --text-h4: var(--nb-text-h4);
+  --text-h4--line-height: 1.4;
+  --text-h4--font-weight: 600;
+  --text-body-lg: var(--nb-text-body-lg);
+  --text-body-lg--line-height: 1.5;
+  --text-body: var(--nb-text-body);
+  --text-body--line-height: 1.5;
+  --text-body-sm: var(--nb-text-body-sm);
+  --text-body-sm--line-height: 1.4;
+  --text-label: var(--nb-text-body-sm);
+  --text-label--line-height: 1.4;
+  --text-label--letter-spacing: 0.5px;
+  --text-code: var(--nb-text-code);
+  --text-code--line-height: 1.5;
+
+  --ease-out-expo: var(--nb-ease-out);
+}

@@ -5,4 +5,4 @@ if [[ "${SKIP_HOOKS:-}" == "true" ]]; then
   exit 0
 fi
 
-npx --no-install commitlint --edit "$1"
+pnpm exec commitlint --edit "$1"
