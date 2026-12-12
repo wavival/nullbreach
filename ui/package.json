@@ -14,6 +14,7 @@
     },
     "./tokens.css": "./dist/tokens.css",
     "./theme.css": "./dist/theme.css",
+    "./base.css": "./dist/base.css",
     "./styles.css": "./dist/styles.css",
     "./package.json": "./package.json"
   },
@@ -30,7 +31,7 @@
     "typecheck": "tsc -p tsconfig.json --noEmit",
     "test": "vitest run",
     "test:unit": "vitest run tests/atoms.test.tsx",
-    "test:integration": "vitest run tests/composites.test.tsx",
+    "test:integration": "vitest run tests/composites.test.tsx tests/landing.test.tsx",
     "test:watch": "vitest",
     "test:coverage": "vitest run --coverage",
     "test:e2e": "playwright test",

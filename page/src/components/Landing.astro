@@ -1,13 +1,32 @@
 ---
 import {
-  Brand,
+  BulletList,
+  Cluster,
   ButtonLink,
-  SeverityBadge,
-  SeverityDot,
+  CommandLine,
+  Container,
+  DisplayHeading,
+  Eyebrow,
+  FeatureCard,
+  FindingsPanel,
+  Grid,
+  GridItem,
+  JsonBlock,
+  MetricList,
+  PageLoader,
+  ProfileCard,
+  Section,
+  SectionHeading,
+  SectionLabel,
   SiteFooter,
+  SiteHeader,
   SkipLink,
+  SplitLayout,
+  Stack,
+  StepList,
+  Surface,
   TagList,
-  TerminalLink,
+  Text,
   WindowFrame,
 } from "@nullbreach/ui";
 
@@ -251,91 +270,46 @@ const schema = [
     ></script>
   </head>
   <body>
-    <div class="page-loader" aria-hidden="true">
-      <span class="brand">
-        <span>[</span>
-        <span class="brand-null">null</span>
-        <span class="brand-breach">breach</span>
-        <span>]</span>
-      </span>
-    </div>
+    <PageLoader />
     <SkipLink>{es ? "Saltar al contenido" : "Skip to content"}</SkipLink>
-    <header class="site-header">
-      <div class="header-inner">
-        <Brand href={`#${copy.home}`} />
-        <nav aria-label={es ? "Navegación principal" : "Main navigation"}>
-          <TerminalLink href={`#${copy.features}`}>
-            {copy.features}
-          </TerminalLink>
-          <TerminalLink href={`#${copy.how}`}>{copy.how}</TerminalLink>
-          <TerminalLink href={repositoryUrl} external>
-            {copy.project}
-          </TerminalLink>
-        </nav>
-        <div class="header-actions">
-          <div class="language" role="group" aria-label="Language / Idioma">
-            <a href={base} lang="es" aria-current={es ? "page" : undefined}>
-              es
-            </a>
-            <a
-              href={`${basePath}en/`}
-              lang="en"
-              aria-current={!es ? "page" : undefined}
-            >
-              en
-            </a>
-          </div>
-          <ButtonLink
-            className="desktop-login"
-            href={`${productUrl}/login`}
-            external
-            prompt
-          >
-            {copy.signIn}
-          </ButtonLink>
-          <details class="mobile-menu">
-            <summary aria-label={es ? "Abrir menú" : "Open menu"}>
-              <span aria-hidden="true">☰</span>
-            </summary>
-            <div class="mobile-menu-panel">
-              <TerminalLink href={`#${copy.features}`}>
-                {copy.features}
-              </TerminalLink>
-              <TerminalLink href={`#${copy.how}`}>{copy.how}</TerminalLink>
-              <TerminalLink href={repositoryUrl} external>
-                {copy.project}
-              </TerminalLink>
-              <ButtonLink href={`${productUrl}/login`} external prompt>
-                {copy.signIn}
-              </ButtonLink>
-            </div>
-          </details>
-        </div>
-      </div>
-    </header>
+    <SiteHeader
+      sticky
+      width="content"
+      brandHref={`#${copy.home}`}
+      navLabel={es ? "Navegación principal" : "Main navigation"}
+      items={[
+        { label: copy.features, href: `#${copy.features}` },
+        { label: copy.how, href: `#${copy.how}` },
+        { label: copy.project, href: repositoryUrl, external: true },
+      ]}
+      languages={[
+        { lang: "es", href: base, label: "es", current: es },
+        { lang: "en", href: `${basePath}en/`, label: "en", current: !es },
+      ]}
+      cta={{
+        label: copy.signIn,
+        href: `${productUrl}/login`,
+        external: true,
+      }}
+      menuLabel={es ? "Abrir menú" : "Open menu"}
+    />
 
     <main id="main">
-      <section id={copy.home} class="hero scanlines">
-        <WindowFrame
-          className="hero-panel"
-          title="nullbreach / scan"
-          padded={false}
-        >
-          <div class="hero-grid">
-            <div class="hero-copy">
-              <p class="command">
-                <span>root@nullbreach</span>:<b>~</b>$ scan --target{" "}
-                <strong>./src</strong>
-              </p>
-              <span class="eyebrow">✦ {copy.tagline}</span>
-              <h1>
-                <span>&gt;</span> <span class="caret">{copy.hero}</span>
-              </h1>
-              <p class="intro">
-                <b># </b>
+      <Section id={copy.home} spacing="hero" scanlines>
+        <WindowFrame title="nullbreach / scan" padded={false}>
+          <SplitLayout>
+            <Stack gap="lg">
+              <CommandLine>
+                scan --target <strong>./src</strong>
+              </CommandLine>
+              <Eyebrow>✦ {copy.tagline}</Eyebrow>
+              <DisplayHeading level={1} caret>
+                {copy.hero}
+              </DisplayHeading>
+              <Text lead marker="# ">
                 {copy.intro}
-              </p>
-              <div class="actions">
+              </Text>
+              <Cluster>
                 <ButtonLink
                   size="lg"
                   href={`${productUrl}/login`}
@@ -352,157 +326,127 @@ const schema = [
                 >
                   {copy.seeFeatures}
                 </ButtonLink>
-              </div>
-            </div>
-            <div
-              class="findings"
-              role="group"
-              aria-label={es ? "Resumen de hallazgos" : "Findings summary"}
-            >
-              <div class="findings-head">
-                <strong>findings.log</strong>
-                <span>
-                  <i></i> live
-                </span>
-              </div>
-              <div class="severity">
-                <SeverityBadge severity="critical">3</SeverityBadge>
-                <SeverityBadge severity="high">7</SeverityBadge>
-                <SeverityBadge severity="medium">12</SeverityBadge>
-                <SeverityBadge severity="low">21</SeverityBadge>
-              </div>
-              <ul>
-                <li>
-                  <SeverityDot severity="critical" />
-                  <b>SQL injection</b>
-                  <small>api/users.ts:42</small>
-                </li>
-                <li>
-                  <SeverityDot severity="high" />
-                  <b>XSS</b>
-                  <small>render.tsx:88</small>
-                </li>
-                <li>
-                  <SeverityDot severity="medium" />
-                  <b>weak JWT alg</b>
-                  <small>auth.ts:13</small>
-                </li>
-              </ul>
-              <div class="scan-progress">
-                <div>
-                  <i></i>
-                </div>
-                <small>▒▒▒▒▒▒▒▒▒▒ {copy.scanning} 72%</small>
-              </div>
-            </div>
-          </div>
+              </Cluster>
+            </Stack>
+            <FindingsPanel
+              label={es ? "Resumen de hallazgos" : "Findings summary"}
+              counts={{ critical: 3, high: 7, medium: 12, low: 21 }}
+              findings={[
+                {
+                  severity: "critical",
+                  title: "SQL injection",
+                  location: "api/users.ts:42",
+                },
+                { severity: "high", title: "XSS", location: "render.tsx:88" },
+                {
+                  severity: "medium",
+                  title: "weak JWT alg",
+                  location: "auth.ts:13",
+                },
+              ]}
+              progress={{
+                value: 72,
+                label: `▒▒▒▒▒▒▒▒▒▒ ${copy.scanning} 72%`,
+              }}
+            />
+          </SplitLayout>
         </WindowFrame>
-      </section>
+      </Section>
 
-      <section id={copy.features} class="section features">
-        <div class="section-heading">
-          <span class="label">$ ls ./{copy.tools}</span>
-          <h2>{copy.toolsTitle}</h2>
-          <p># {copy.toolsBody}</p>
-        </div>
-        <div class="feature-grid">
+      <Section id={copy.features}>
+        <SectionHeading
+          label={`$ ls ./${copy.tools}`}
+          title={copy.toolsTitle}
+          description={copy.toolsBody}
+        />
+        <Grid>
           {features.map(([key, title, text]) => (
-            <WindowFrame
-              as="article"
-              className="feature-card"
-              title={`nullbreach ${key}`}
-              padded={false}
-              interactive
-            >
-              <div class="card-content">
-                <span class="feature-icon" aria-hidden="true">
-                  {key === "chat" ? "▢" : key === "analyze" ? "⌗" : "⌘"}
-                </span>
-                <h3>
-                  <b>&gt;</b> {title}
-                </h3>
-                <p>{text}</p>
-              </div>
-            </WindowFrame>
+            <GridItem span="third">
+              <FeatureCard
+                command={`nullbreach ${key}`}
+                icon={key === "chat" ? "▢" : key === "analyze" ? "⌗" : "⌘"}
+                title={title}
+              >
+                {text}
+              </FeatureCard>
+            </GridItem>
           ))}
-          <WindowFrame
-            as="article"
-            className="stack"
-            title={copy.stack}
-            padded={false}
-          >
-            <pre><span>$ cat stack.json</span>{`\n{\n  `}<b>"backend"</b>: <em>"Prisma · PostgreSQL"</em>,{`\n  `}<b>"frontend"</b>: <em>"Next.js · TypeScript"</em>,{`\n  `}<b>"ai"</b>: <em>"OpenAI API"</em>,{`\n  `}<b>"auth"</b>: <em>"JWT stateless"</em>{`\n}`}</pre>
-          </WindowFrame>
-          <article class="technical-card">
-            <span class="label">$ info --technical</span>
-            <h2>{copy.technical}</h2>
-            <ul>
-              {copy.techItems.map((item) => (
-                <li>
-                  <b>&gt;</b> {item}
-                </li>
-              ))}
-            </ul>
-            <TagList
-              className="tags"
-              label={es ? "Hallazgos detectados" : "Detected findings"}
+          <GridItem span="half">
+            <WindowFrame as="article" title={copy.stack} padded={false}>
+              <JsonBlock
+                command="cat stack.json"
+                entries={{
+                  backend: "Prisma · PostgreSQL",
+                  frontend: "Next.js · TypeScript",
+                  ai: "OpenAI API",
+                  auth: "JWT stateless",
+                }}
+              />
+            </WindowFrame>
+          </GridItem>
+          <GridItem span="half">
+            <Surface as="article">
+              <Stack>
+                <SectionLabel>$ info --technical</SectionLabel>
+                <DisplayHeading level={2} size="card" prompt={false}>
+                  {copy.technical}
+                </DisplayHeading>
+                <BulletList items={copy.techItems} />
+                <TagList
+                  label={es ? "Hallazgos detectados" : "Detected findings"}
+                  items={[
+                    "● SQL injection",
+                    "● XSS",
+                    "● hardcoded secrets",
+                    "● insecure error handling",
+                  ]}
+                />
+              </Stack>
+            </Surface>
+          </GridItem>
+          <GridItem span="full">
+            <MetricList
               items={[
-                "● SQL injection",
-                "● XSS",
-                "● hardcoded secrets",
-                "● insecure error handling",
+                {
+                  value: "OWASP",
+                  label: es ? "Top 10 cubierto" : "Top 10 coverage",
+                },
+                {
+                  value: "IA",
+                  label: es ? "Chat especializado" : "Specialized chat",
+                },
+                {
+                  value: "SAST",
+                  label: es ? "Análisis de código" : "Code analysis",
+                },
               ]}
             />
-          </article>
-          <dl class="metrics">
-            <div>
-              <dt>OWASP</dt>
-              <dd>{es ? "Top 10 cubierto" : "Top 10 coverage"}</dd>
-            </div>
-            <div>
-              <dt>IA</dt>
-              <dd>{es ? "Chat especializado" : "Specialized chat"}</dd>
-            </div>
-            <div>
-              <dt>SAST</dt>
-              <dd>{es ? "Análisis de código" : "Code analysis"}</dd>
-            </div>
-          </dl>
-        </div>
-      </section>
+          </GridItem>
+        </Grid>
+      </Section>
 
-      <section id={copy.how} class="section how scanlines">
-        <div class="section-inner">
-          <span class="label">$ {copy.history} --steps</span>
-          <h2>{copy.howTitle}</h2>
-          <ol class="steps">
-            {steps.map(([command, title, text], index) => (
-              <li>
-                <div class="step-number">
-                  {String(index + 1).padStart(2, "0")}
-                </div>
-                <p>
-                  <b>$</b> nullbreach {command}
-                </p>
-                <h3>{title}</h3>
-                <p>{text}</p>
-              </li>
-            ))}
-          </ol>
-        </div>
-      </section>
+      <Section id={copy.how} tone="band" scanlines>
+        <SectionHeading
+          variant="plain"
+          label={`$ ${copy.history} --steps`}
+          title={copy.howTitle}
+        />
+        <StepList
+          steps={steps.map(([command, title, description]) => ({
+            command,
+            title,
+            description,
+          }))}
+        />
+      </Section>
 
-      <section class="section call-to-action">
+      <Section>
         <WindowFrame title="~/nullbreach" padded={false}>
-          <div class="cta-content">
-            <p class="command">
-              <span>root@nullbreach</span>:~$ init
-            </p>
-            <h2>
-              <b>&gt;</b> {copy.ready}
-            </h2>
-            <p>{copy.readyBody}</p>
-            <div class="cta-actions">
+          <Stack padding="xl">
+            <CommandLine>init</CommandLine>
+            <DisplayHeading level={2}>{copy.ready}</DisplayHeading>
+            <Text>{copy.readyBody}</Text>
+            <Cluster>
               <ButtonLink
                 size="lg"
                 href={`${productUrl}/login`}
@@ -520,41 +464,33 @@ const schema = [
               >
                 {copy.apiDocs}
               </ButtonLink>
-            </div>
-          </div>
+            </Cluster>
+          </Stack>
         </WindowFrame>
-      </section>
+      </Section>
 
-      <section
-        class="creator-section"
+      <Section
+        spacing="end"
+        centered
         aria-label={es ? "Sobre NullBreach" : "About NullBreach"}
       >
-        <div class="creator-card">
-          <img
-            src={`${basePath}profile.webp`}
-            width="128"
-            height="128"
-            loading="lazy"
-            decoding="async"
-            alt={
-              es
-                ? "Valentina Ramírez, autora de NullBreach"
-                : "Valentina Ramírez, author of NullBreach"
-            }
-          />
-          <div>
-            <span class="label">$ whoami</span>
-            <h2>Valentina Ramírez</h2>
-            <a href="https://www.wavival.dev" target="_blank" rel="noreferrer">
-              @wavival
-            </a>
-            <p>{copy.portraitText}</p>
-          </div>
-        </div>
-      </section>
+        <ProfileCard
+          image={{
+            src: `${basePath}profile.webp`,
+            alt: es
+              ? "Valentina Ramírez, autora de NullBreach"
+              : "Valentina Ramírez, author of NullBreach",
+          }}
+          label="$ whoami"
+          name="Valentina Ramírez"
+          link={{ href: "https://www.wavival.dev", label: "@wavival" }}
+        >
+          {copy.portraitText}
+        </ProfileCard>
+      </Section>
     </main>
 
-    <div class="footer-wrap">
+    <Container>
       <SiteFooter
         brandHref={`#${copy.home}`}
         tagline={copy.footer}
@@ -600,10 +536,12 @@ const schema = [
         ]}
         bottom={`MIT · © ${new Date().getFullYear()} NullBreach · Valentina Ramírez`}
       />
-    </div>
+    </Container>
     <script>
       window.setTimeout(() => {
-        document.querySelector(".page-loader")?.classList.add("is-hidden");
+        document
+          .querySelector<HTMLElement>("[data-page-loader]")
+          ?.setAttribute("data-hidden", "");
       }, 1000);
     </script>
   </body>

@@ -1,5 +1,12 @@
 ---
-import { Prose, SiteFooter, SiteHeader, SkipLink } from "@nullbreach/ui";
+import {
+  Container,
+  Prose,
+  Section,
+  SiteFooter,
+  SiteHeader,
+  SkipLink,
+} from "@nullbreach/ui";
 import "@/styles/docs.css";
 import { NAVIGATION, isCurrent } from "@/navigation";
 
@@ -33,6 +40,8 @@ const items = NAVIGATION.map((item) => ({
   <body>
     <SkipLink />
     <SiteHeader
+      sticky
+      width="content"
       brandHref="/"
       navLabel="Documentation"
       items={[
@@ -46,15 +55,19 @@ const items = NAVIGATION.map((item) => ({
       ]}
     />
     <main id="main">
-      <Prose>
-        <slot />
-      </Prose>
+      <Section>
+        <Prose>
+          <slot />
+        </Prose>
+      </Section>
     </main>
-    <SiteFooter
-      brandHref="/"
-      tagline="Preliminary documentation. Not indexed."
-      groups={[]}
-      bottom={`MIT · © ${new Date().getFullYear()} NullBreach`}
-    />
+    <Container>
+      <SiteFooter
+        brandHref="/"
+        tagline="Preliminary documentation. Not indexed."
+        groups={[]}
+        bottom={`MIT · © ${new Date().getFullYear()} NullBreach`}
+      />
+    </Container>
   </body>
 </html>

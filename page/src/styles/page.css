@@ -1,7 +1,3 @@
-/*
- * Landing styles sit in the lowest layer so @nullbreach/ui components keep
- * their own rules; global.css only lays out the landing's sections.
- */
-@layer landing, theme, base, components, utilities;
+/* Every style of the landing comes from @nullbreach/ui. */
 @import "@nullbreach/ui/styles.css";
-@import "@/styles/global.css" layer(landing);
+@import "@nullbreach/ui/base.css";

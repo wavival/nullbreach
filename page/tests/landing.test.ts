@@ -20,9 +20,12 @@ describe("landing", () => {
     }
   });
 
-  it("renders one h1 and structured data in the shared landing", () => {
+  it("renders one h1, no own classes and structured data in the landing", () => {
     const landing = readFileSync(join(src, "components/Landing.astro"), "utf8");
-    expect(landing.match(/<h1[\s>]/g)).toHaveLength(1);
+    // The h1 comes from DisplayHeading level={1}; no other heading is level 1.
+    expect(landing.match(/level=\{1\}/g)).toHaveLength(1);
+    expect(landing).not.toMatch(/<h1[\s>]/);
+    expect(landing).not.toMatch(/\sclass(Name)?=/);
     expect(landing).toContain('type="application/ld+json"');
     expect(landing).toMatch(/rel="canonical"/);
   });
