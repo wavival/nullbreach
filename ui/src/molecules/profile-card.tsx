@@ -23,7 +23,7 @@ export function ProfileCard({
   return (
     <div
       className={cn(
-        "flex max-w-[34rem] items-start gap-lg rounded border border-border bg-surface-alt/40 p-lg sm:items-center",
+        "flex max-w-card-width items-start gap-lg rounded border border-border bg-surface-alt/40 p-lg sm:items-center",
         className,
       )}
     >
@@ -34,7 +34,7 @@ export function ProfileCard({
         height={image.height ?? 128}
         loading="lazy"
         decoding="async"
-        className="size-20 shrink-0 rounded border border-primary/50 object-cover sm:size-32"
+        className="size-avatar-sm shrink-0 rounded border border-primary/50 object-cover sm:size-avatar"
       />
       <div>
         {label !== undefined && <SectionLabel>{label}</SectionLabel>}
@@ -46,7 +46,7 @@ export function ProfileCard({
             href={link.href}
             target="_blank"
             rel="noreferrer"
-            className="font-mono text-body-sm text-foreground-muted hover:text-primary"
+            className="text-body-lg text-foreground hover:text-primary"
           >
             {link.label}
           </a>

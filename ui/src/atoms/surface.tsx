@@ -17,7 +17,7 @@ export function Surface({
     <Tag
       className={cn(
         "rounded border border-border bg-surface-alt/40",
-        padding === "lg" ? "p-[clamp(1.25rem,3vw,2rem)]" : "p-lg",
+        padding === "lg" ? "p-card" : "p-lg",
         className,
       )}
       {...props}

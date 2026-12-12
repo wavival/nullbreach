@@ -11,7 +11,7 @@ export interface DisplayHeadingProps extends HTMLAttributes<HTMLHeadingElement> 
 }
 
 const sizes = {
-  display: "text-display",
+  display: "text-display-compact sm:text-display",
   section: "text-display-sm",
   card: "text-body-lg font-medium",
 };
@@ -40,7 +40,7 @@ export function DisplayHeading({
       <span
         className={cn(
           caret &&
-            "after:ml-0.5 after:inline-block after:h-[1em] after:w-[0.48em] after:animate-blink after:bg-primary after:align-[-0.08em] after:content-['']",
+            "after:ml-2xs after:inline-block after:h-[1em] after:w-(--nb-caret-width) after:animate-blink after:bg-primary after:align-(--nb-caret-offset) after:content-['']",
         )}
       >
         {children}

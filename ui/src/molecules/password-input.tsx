@@ -2,11 +2,15 @@
 
 import { forwardRef, useState } from "react";
 import { cn } from "@/lib/cn";
-import { inputClasses, type InputProps } from "@/atoms/input";
+import { Input, type InputProps } from "@/atoms/input";
 
 export interface PasswordInputProps extends Omit<InputProps, "type"> {
+  /** Accessible name of the toggle; it must contain the visible text. */
   showLabel?: string;
   hideLabel?: string;
+  /** Visible text of the toggle. */
+  showText?: string;
+  hideText?: string;
 }
 
 /** Password field with a show/hide toggle; labels are passed in for i18n. */
@@ -15,6 +19,8 @@ export const PasswordInput = forwardRef<HTMLInputElement, PasswordInputProps>(
     {
       showLabel = "Show password",
       hideLabel = "Hide password",
+      showText = "show",
+      hideText = "hide",
       className,
       ...props
     },
@@ -23,10 +29,10 @@ export const PasswordInput = forwardRef<HTMLInputElement, PasswordInputProps>(
     const [visible, setVisible] = useState(false);
     return (
       <span className="relative block">
-        <input
+        <Input
           ref={ref}
           type={visible ? "text" : "password"}
-          className={cn(inputClasses, "pr-16", className)}
+          className={cn("pr-4xl", className)}
           {...props}
         />
         <button
@@ -34,9 +40,9 @@ export const PasswordInput = forwardRef<HTMLInputElement, PasswordInputProps>(
           onClick={() => setVisible((current) => !current)}
           aria-label={visible ? hideLabel : showLabel}
           aria-pressed={visible}
-          className="absolute right-sm top-1/2 inline-flex min-h-6 min-w-6 -translate-y-1/2 cursor-pointer items-center justify-center rounded border-0 bg-transparent px-xs font-mono text-body-sm text-foreground-muted hover:text-primary focus-visible:outline-2 focus-visible:outline-primary"
+          className="absolute right-sm top-1/2 inline-flex min-h-control-xs min-w-control-xs -translate-y-1/2 cursor-pointer items-center justify-center rounded border-0 bg-transparent px-xs font-mono text-body-sm text-foreground-muted hover:text-primary focus-visible:outline-2 focus-visible:outline-primary"
         >
-          {visible ? "hide" : "show"}
+          {visible ? hideText : showText}
         </button>
       </span>
     );

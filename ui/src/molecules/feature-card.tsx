@@ -1,7 +1,7 @@
 import type { ReactNode } from "react";
 import { DisplayHeading } from "@/atoms/display-heading";
 import { IconTile } from "@/atoms/icon-tile";
-import { WindowFrame } from "@/molecules/window-frame";
+import { WindowFrame } from "@/atoms/window-frame";
 
 export interface FeatureCardProps {
   /** Window title, `nullbreach chat`. */
@@ -27,7 +27,7 @@ export function FeatureCard({
       padded={false}
       interactive
       className={className}
-      bodyClassName="flex min-h-[13.5rem] flex-col items-start gap-md p-xl"
+      bodyClassName="flex min-h-card-min flex-col items-start gap-md p-xl"
     >
       <IconTile aria-hidden="true">{icon}</IconTile>
       <DisplayHeading level={3} size="card">

@@ -122,6 +122,8 @@ describe("PasswordInput", () => {
           id="pw"
           showLabel="Mostrar contraseña"
           hideLabel="Ocultar contraseña"
+          showText="mostrar"
+          hideText="ocultar"
         />
       </>,
     );
@@ -133,6 +135,7 @@ describe("PasswordInput", () => {
     expect(input).toHaveAttribute("type", "text");
     const toggle = screen.getByRole("button", { name: "Ocultar contraseña" });
     expect(toggle).toHaveAttribute("aria-pressed", "true");
+    expect(toggle).toHaveTextContent("ocultar");
   });
 });
 

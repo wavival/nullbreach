@@ -37,9 +37,9 @@ export function WindowFrame({
     >
       <div className="flex items-center gap-sm border-b border-border bg-surface-alt/60 px-md py-sm">
         <span aria-hidden="true" className="flex gap-xs">
-          <i className="size-2.5 rounded-full bg-severity-critical" />
-          <i className="size-2.5 rounded-full bg-severity-high" />
-          <i className="size-2.5 rounded-full bg-success" />
+          <i className="size-dot rounded-full bg-severity-critical" />
+          <i className="size-dot rounded-full bg-severity-high" />
+          <i className="size-dot rounded-full bg-success" />
         </span>
         {title !== undefined && (
           <code className="ml-sm font-mono text-body-sm text-foreground-muted">

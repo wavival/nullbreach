@@ -41,7 +41,8 @@
   --nb-font-mono: "JetBrains Mono", ui-monospace, monospace;
 
   --nb-text-h1: clamp(2rem, 5vw, 3.5rem);
-  --nb-text-display: clamp(1.8rem, 4vw, 2.8rem);
+  --nb-text-display: clamp(2rem, 4vw, 2.8rem);
+  --nb-text-display-compact: clamp(1.8rem, 9vw, 2.35rem);
   --nb-text-display-sm: clamp(1.5rem, 3.4vw, 2.2rem);
   --nb-text-h2: 28px;
   --nb-text-h3: 24px;
@@ -49,8 +50,11 @@
   --nb-text-body-lg: 16px;
   --nb-text-body: 14px;
   --nb-text-body-sm: 12px;
+  --nb-text-caption: 0.7rem;
+  --nb-text-tag: 0.65rem;
   --nb-text-code: 13px;
 
+  --nb-space-2xs: 2px;
   --nb-space-xs: 4px;
   --nb-space-sm: 8px;
   --nb-space-md: 12px;
@@ -60,8 +64,54 @@
   --nb-space-3xl: 48px;
   --nb-space-4xl: 64px;
   --nb-space-section: clamp(3.5rem, 8vw, 6rem);
+  --nb-space-hero: clamp(3rem, 8vw, 6rem);
+  --nb-space-panel: clamp(1.5rem, 5vw, 2.5rem);
+  --nb-space-frame: clamp(1.25rem, 4vw, 2.5rem);
+  --nb-space-frame-gap: clamp(1.5rem, 4vw, 3rem);
+  --nb-space-card: clamp(1.25rem, 3vw, 2rem);
+  --nb-space-anchor: 80px;
+  --nb-space-gutter: 1.25rem;
+  --nb-space-gutter-wide: 2rem;
+
+  --nb-size-dot-sm: 6px;
+  --nb-size-dot: 10px;
+  --nb-size-icon: 16px;
+  --nb-size-control-xs: 24px;
+  --nb-size-toggle: 26px;
+  --nb-size-toggle-width: 30px;
+  --nb-size-control-sm: 32px;
+  --nb-size-control: 40px;
+  --nb-size-control-lg: 44px;
+  --nb-size-track: 6px;
+  --nb-size-avatar-sm: 80px;
+  --nb-size-avatar: 128px;
+  --nb-size-card-min: 13.5rem;
+  --nb-size-panel-min: 18rem;
+  --nb-size-menu: 18rem;
 
   --nb-width-content: 1100px;
+  --nb-width-prose: 48rem;
+  --nb-width-card: 34rem;
+  --nb-width-measure: 58ch;
+
+  --nb-leading-lead: 1.8;
+  --nb-leading-code: 1.9;
+
+  --nb-grid-split: 1.15fr 1fr;
+  --nb-grid-footer-lead: 1.5fr;
+
+  --nb-caret-width: 0.48em;
+  --nb-caret-offset: -0.08em;
+  --nb-pattern-scanlines: repeating-linear-gradient(
+    0deg,
+    color-mix(in srgb, var(--nb-color-primary) 4%, transparent) 0 1px,
+    transparent 1px 4px
+  );
+
+  --nb-z-header: 20;
+  --nb-z-menu: 30;
+  --nb-z-skip-link: 100;
+  --nb-z-loader: 200;
 
   --nb-radius: 4px;
   --nb-radius-pill: 9999px;

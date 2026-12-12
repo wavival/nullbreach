@@ -39,7 +39,7 @@ export function FindingsPanel({
       role="group"
       aria-label={label}
       className={cn(
-        "flex min-h-72 min-w-0 flex-col gap-lg rounded border border-border bg-surface-alt/40 p-lg font-mono text-body-sm md:min-h-0",
+        "flex min-h-panel-min min-w-0 flex-col gap-lg rounded border border-border bg-surface-alt/40 p-lg font-mono text-body-sm md:min-h-0",
         className,
       )}
     >
@@ -48,7 +48,7 @@ export function FindingsPanel({
         <span>
           <i
             aria-hidden="true"
-            className="mr-xs inline-block size-1.5 animate-pulse rounded-full bg-primary"
+            className="mr-xs inline-block size-dot-sm animate-pulse rounded-full bg-primary"
           />
           live
         </span>
@@ -67,7 +67,7 @@ export function FindingsPanel({
           <li key={index} className="flex min-w-0 items-center gap-sm">
             <SeverityDot severity={finding.severity} />
             <b className="font-medium text-foreground">{finding.title}</b>
-            <small className="ml-auto text-[0.65rem] text-foreground-subtle">
+            <small className="ml-auto text-tag text-foreground-subtle">
               {finding.location}
             </small>
           </li>

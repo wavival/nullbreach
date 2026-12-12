@@ -440,13 +440,13 @@ const schema = [
         />
       </Section>
 
-      <Section>
+      <Section spacing="continued">
         <WindowFrame title="~/nullbreach" padded={false}>
           <Stack padding="xl">
             <CommandLine>init</CommandLine>
             <DisplayHeading level={2}>{copy.ready}</DisplayHeading>
             <Text>{copy.readyBody}</Text>
-            <Cluster>
+            <Cluster nowrap>
               <ButtonLink
                 size="lg"
                 href={`${productUrl}/login`}
@@ -516,24 +516,25 @@ const schema = [
               { label: "api-docs", href: docsUrl, external: true },
             ],
           },
-          {
-            label: es
-              ? "Perfiles de Valentina Ramírez"
-              : "Valentina Ramírez profiles",
-            links: [
-              {
-                label: "instagram",
-                href: "https://instagram.com/wavival",
-                external: true,
-              },
-              {
-                label: copy.portfolio.toLowerCase(),
-                href: "https://www.wavival.dev",
-                external: true,
-              },
-            ],
-          },
         ]}
+        bottomLinks={{
+          label: es
+            ? "Perfiles de Valentina Ramírez"
+            : "Valentina Ramírez profiles",
+          links: [
+            {
+              label: "instagram",
+              href: "https://instagram.com/wavival",
+              external: true,
+            },
+            {
+              label: copy.portfolio.toLowerCase(),
+              href: "https://www.wavival.dev",
+              external: true,
+            },
+          ],
+        }}
+        inset={false}
         bottom={`MIT · © ${new Date().getFullYear()} NullBreach · Valentina Ramírez`}
       />
     </Container>

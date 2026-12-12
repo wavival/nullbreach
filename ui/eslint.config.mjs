@@ -44,6 +44,32 @@ export default tseslint.config(
       ],
     },
   },
+  // Atomic Design: a layer imports only from the layers below it.
+  ...[
+    ["atoms", ["atoms", "molecules", "organisms"]],
+    ["molecules", ["molecules", "organisms"]],
+    ["organisms", ["organisms"]],
+  ].map(([layer, forbidden]) => ({
+    files: [`src/${layer}/**/*.tsx`],
+    ignores: ["src/**/*.stories.tsx"],
+    rules: {
+      "no-restricted-imports": [
+        "error",
+        {
+          patterns: [
+            {
+              regex: "^\\.{1,2}/",
+              message: "Import through the @/ alias (path standard).",
+            },
+            {
+              regex: `^@/(${forbidden.join("|")})/`,
+              message: `A ${layer.slice(0, -1)} imports only from lower layers (Atomic Design).`,
+            },
+          ],
+        },
+      ],
+    },
+  })),
   {
     files: [
       "scripts/**/*.mjs",

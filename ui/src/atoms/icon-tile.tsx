@@ -16,7 +16,7 @@ export function IconTile({
     <span
       className={cn(
         "grid shrink-0 place-items-center rounded border border-primary/30 bg-primary/10 font-mono text-primary",
-        size === "md" ? "size-10 text-h4" : "size-8 text-body-sm",
+        size === "md" ? "size-control text-h4" : "size-control-sm text-body-sm",
         className,
       )}
       {...props}

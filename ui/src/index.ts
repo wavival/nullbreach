@@ -12,8 +12,8 @@ export { Input, inputClasses } from "@/atoms/input";
 export type { InputProps } from "@/atoms/input";
 export { Label } from "@/atoms/label";
 export type { LabelProps } from "@/atoms/label";
-export { PasswordInput } from "@/atoms/password-input";
-export type { PasswordInputProps } from "@/atoms/password-input";
+export { PasswordInput } from "@/molecules/password-input";
+export type { PasswordInputProps } from "@/molecules/password-input";
 export { Notice } from "@/atoms/notice";
 export type { NoticeProps, NoticeTone } from "@/atoms/notice";
 export { Prompt } from "@/atoms/prompt";
@@ -46,8 +46,8 @@ export type { ProseProps } from "@/molecules/prose";
 export type { PanelProps } from "@/molecules/panel";
 export { TagList } from "@/molecules/tag-list";
 export type { TagListProps } from "@/molecules/tag-list";
-export { WindowFrame } from "@/molecules/window-frame";
-export type { WindowFrameProps } from "@/molecules/window-frame";
+export { WindowFrame } from "@/atoms/window-frame";
+export type { WindowFrameProps } from "@/atoms/window-frame";
 export { SiteFooter } from "@/organisms/site-footer";
 export type {
   FooterGroup,
@@ -93,25 +93,21 @@ export { SectionHeading } from "@/molecules/section-heading";
 export type { SectionHeadingProps } from "@/molecules/section-heading";
 export { StepList } from "@/molecules/step-list";
 export type { Step, StepListProps } from "@/molecules/step-list";
-export { Surface } from "@/molecules/surface";
-export type { SurfaceProps } from "@/molecules/surface";
+export { Surface } from "@/atoms/surface";
+export type { SurfaceProps } from "@/atoms/surface";
 export { FindingsPanel } from "@/organisms/findings-panel";
 export type { Finding, FindingsPanelProps } from "@/organisms/findings-panel";
-export { Container, Section } from "@/templates/section";
-export type { ContainerProps, SectionProps } from "@/templates/section";
-export {
-  Cluster,
-  Grid,
-  GridItem,
-  SplitLayout,
-  Stack,
-} from "@/templates/layout";
-export type {
-  ClusterProps,
-  StackProps,
-  GridItemProps,
-  GridProps,
-  SplitLayoutProps,
-} from "@/templates/layout";
+export { Cluster } from "@/atoms/cluster";
+export type { ClusterProps } from "@/atoms/cluster";
+export { Container } from "@/atoms/container";
+export type { ContainerProps } from "@/atoms/container";
+export { Grid, GridItem } from "@/atoms/grid";
+export type { GridItemProps, GridProps } from "@/atoms/grid";
+export { Section } from "@/atoms/section";
+export type { SectionProps } from "@/atoms/section";
+export { SplitLayout } from "@/atoms/split-layout";
+export type { SplitLayoutProps } from "@/atoms/split-layout";
+export { Stack } from "@/atoms/stack";
+export type { StackProps } from "@/atoms/stack";
 export { cn } from "@/lib/cn";
 export type { LinkComponent, LinkRendererProps } from "@/lib/link";

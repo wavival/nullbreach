@@ -23,7 +23,7 @@ export function Text({
       className={cn(
         tone === "muted" ? "text-foreground-muted" : "text-foreground",
         lead &&
-          "max-w-[58ch] border-l-2 border-border pl-md font-mono text-body leading-[1.8]",
+          "max-w-measure border-l-2 border-border pl-md font-mono text-body leading-lead",
         className,
       )}
       {...props}

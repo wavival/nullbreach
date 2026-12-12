@@ -13,7 +13,7 @@ export function JsonBlock({ command, entries, className }: JsonBlockProps) {
   return (
     <pre
       className={cn(
-        "m-0 overflow-x-auto p-xl font-mono text-code leading-[1.9] text-foreground-muted",
+        "m-0 overflow-x-auto p-xl font-mono text-code leading-code text-foreground-muted",
         className,
       )}
     >

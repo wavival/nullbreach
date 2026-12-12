@@ -14,11 +14,11 @@ export function MobileMenu({ label, children, className }: MobileMenuProps) {
     <details className={cn("relative md:hidden", className)}>
       <summary
         aria-label={label}
-        className="grid size-10 cursor-pointer list-none place-items-center rounded border border-border text-foreground-muted [&::-webkit-details-marker]:hidden"
+        className="grid size-control cursor-pointer list-none place-items-center rounded border border-border text-foreground-muted [&::-webkit-details-marker]:hidden"
       >
         <span aria-hidden="true">☰</span>
       </summary>
-      <div className="absolute top-[calc(100%+0.5rem)] right-0 z-30 flex w-[min(18rem,calc(100vw-2rem))] flex-col gap-md rounded border border-border bg-bg p-lg font-mono text-body-sm shadow-large">
+      <div className="absolute top-[calc(100%+var(--nb-space-sm))] right-0 z-(--nb-z-menu) flex w-[min(var(--nb-size-menu),calc(100vw-var(--nb-space-gutter-wide)))] flex-col gap-md rounded border border-border bg-bg p-lg font-mono text-body-sm shadow-large">
         {children}
       </div>
     </details>

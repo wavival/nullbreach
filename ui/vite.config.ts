@@ -39,7 +39,12 @@ export default defineConfig({
     coverage: {
       provider: "v8",
       include: ["src/**/*.{ts,tsx}"],
-      exclude: ["src/**/*.stories.{ts,tsx}", "src/entry.ts", "src/index.ts"],
+      exclude: [
+        "src/**/*.stories.{ts,tsx}",
+        "src/foundations/**",
+        "src/entry.ts",
+        "src/index.ts",
+      ],
       thresholds: { lines: 80, functions: 80, branches: 75, statements: 80 },
     },
   },

@@ -14,7 +14,7 @@ export function PageLoader({ className }: PageLoaderProps) {
       data-page-loader=""
       aria-hidden="true"
       className={cn(
-        "fixed inset-0 z-[200] grid place-items-center bg-bg opacity-100 transition-opacity duration-200 data-[hidden]:pointer-events-none data-[hidden]:opacity-0",
+        "fixed inset-0 z-(--nb-z-loader) grid place-items-center bg-bg opacity-100 transition-opacity duration-200 data-[hidden]:pointer-events-none data-[hidden]:opacity-0",
         className,
       )}
     >

@@ -81,7 +81,7 @@ export function SiteHeader({
       className={cn(
         "border-b border-border",
         sticky &&
-          "sticky top-0 z-20 border-border/60 bg-bg/90 backdrop-blur-md",
+          "sticky top-0 z-(--nb-z-header) border-border/60 bg-bg/90 backdrop-blur-md",
         className,
       )}
     >
@@ -90,7 +90,7 @@ export function SiteHeader({
           "mx-auto flex min-h-navbar flex-wrap items-center gap-lg py-sm",
           width === "wide"
             ? "max-w-7xl px-lg"
-            : "w-[min(var(--container-content),calc(100%-2rem))] flex-nowrap justify-between",
+            : "w-[min(var(--nb-width-content),calc(100%-var(--nb-space-gutter-wide)))] flex-nowrap justify-between",
         )}
       >
         <Brand href={brandHref} linkAs={linkAs} />

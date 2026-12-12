@@ -1,6 +1,5 @@
 import type { Meta, StoryObj } from "@storybook/react-vite";
 import { Button } from "@/atoms/button";
-import { SiteFooter } from "@/organisms/site-footer";
 import { SiteHeader } from "@/organisms/site-header";
 
 const meta = {
@@ -25,28 +24,26 @@ const meta = {
 export default meta;
 type Story = StoryObj<typeof meta>;
 
-export const Header: Story = {};
-
-export const Footer: Story = {
-  render: () => (
-    <SiteFooter
-      brandHref="#"
-      tagline="AI-powered cybersecurity assistant."
-      groups={[
-        {
-          label: "Product resources",
-          title: "Resources",
-          links: [
-            {
-              label: "repository",
-              href: "https://github.com/wavival/nullbreach",
-              external: true,
-            },
-            { label: "landing", href: "#" },
-          ],
-        },
-      ]}
-      bottom="MIT · © 2026 NullBreach"
-    />
-  ),
+export const App: Story = {};
+export const Landing: Story = {
+  args: {
+    width: "content",
+    navLabel: "Main navigation",
+    items: [
+      { label: "features", href: "#features" },
+      { label: "how-it-works", href: "#how-it-works" },
+      {
+        label: "project",
+        href: "https://github.com/wavival/nullbreach",
+        external: true,
+      },
+    ],
+    actions: undefined,
+    languages: [
+      { lang: "es", href: "#es", label: "es" },
+      { lang: "en", href: "#en", label: "en", current: true },
+    ],
+    cta: { label: "sign in", href: "#login" },
+    menuLabel: "Open menu",
+  },
 };

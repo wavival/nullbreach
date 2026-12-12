@@ -20,11 +20,13 @@ import {
   ScanProgress,
   Section,
   SectionHeading,
+  SiteFooter,
   SiteHeader,
   SplitLayout,
   Stack,
   StepList,
   Surface,
+  Tag,
   Text,
 } from "@/index";
 
@@ -170,7 +172,7 @@ describe("SiteHeader landing options", () => {
   });
 });
 
-describe("layout templates", () => {
+describe("layout atoms", () => {
   it("render on the server", () => {
     const html = renderToStaticMarkup(
       <>
@@ -195,5 +197,73 @@ describe("layout templates", () => {
     );
     expect(html).toContain('id="a"');
     expect(html.match(/<section/g)).toHaveLength(3);
+  });
+});
+
+describe("landing parity options", () => {
+  it("puts bottom links on the legal line of the footer", () => {
+    render(
+      <SiteFooter
+        inset={false}
+        groups={[
+          {
+            label: "Product",
+            title: "Product",
+            links: [{ label: "login", href: "/login" }],
+          },
+        ]}
+        bottomLinks={{
+          label: "Profiles",
+          links: [
+            {
+              label: "instagram",
+              href: "https://instagram.com/x",
+              external: true,
+            },
+          ],
+        }}
+        bottom="MIT"
+      />,
+    );
+    const legal = screen.getByText("MIT").parentElement as HTMLElement;
+    expect(
+      within(legal).getByRole("navigation", { name: "Profiles" }),
+    ).toBeInTheDocument();
+    expect(screen.getByRole("contentinfo").className).not.toContain("px-lg");
+  });
+
+  it("keeps the inset by default", () => {
+    render(<SiteFooter groups={[]} />);
+    expect(screen.getByRole("contentinfo").className).toContain("px-lg");
+  });
+
+  it("drops the top padding of a continued section", () => {
+    const html = renderToStaticMarkup(<Section spacing="continued">c</Section>);
+    expect(html).toContain("pb-section");
+    expect(html).not.toContain("py-section");
+  });
+
+  it("keeps a nowrap cluster on one row", () => {
+    const html = renderToStaticMarkup(
+      <>
+        <Cluster nowrap>a</Cluster>
+        <Cluster>b</Cluster>
+      </>,
+    );
+    const [nowrap, wrap] = html.split("</div>");
+    expect(nowrap).not.toContain("flex-wrap");
+    expect(wrap).toContain("flex-wrap");
+  });
+
+  it("uses the compact display size on narrow screens", () => {
+    render(<DisplayHeading level={1}>Hero</DisplayHeading>);
+    const heading = screen.getByRole("heading", { level: 1 });
+    expect(heading.className).toContain("text-display-compact");
+    expect(heading.className).toContain("sm:text-display");
+  });
+
+  it("renders tags at the tag size", () => {
+    render(<Tag>XSS</Tag>);
+    expect(screen.getByText("XSS").className).toContain("text-tag");
   });
 });

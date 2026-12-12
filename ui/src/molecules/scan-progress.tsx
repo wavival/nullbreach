@@ -15,7 +15,7 @@ export function ScanProgress({ value, label, className }: ScanProgressProps) {
     <div className={cn("mt-auto pt-sm text-foreground-subtle", className)}>
       <div
         aria-hidden="true"
-        className="mb-sm h-1.5 overflow-hidden rounded-full bg-border"
+        className="mb-sm h-track overflow-hidden rounded-full bg-border"
       >
         <i
           className="block h-full animate-fill rounded-full bg-primary"

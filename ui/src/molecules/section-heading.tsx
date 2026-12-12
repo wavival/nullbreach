@@ -2,7 +2,7 @@ import type { ReactNode } from "react";
 import { cn } from "@/lib/cn";
 import { DisplayHeading } from "@/atoms/display-heading";
 import { SectionLabel } from "@/atoms/section-label";
-import { Surface } from "@/molecules/surface";
+import { Surface } from "@/atoms/surface";
 
 export interface SectionHeadingProps {
   label?: ReactNode;

@@ -24,7 +24,7 @@ export function LanguageSwitch({
       role="group"
       aria-label={label}
       className={cn(
-        "inline-flex items-center gap-0.5 rounded border border-border p-0.5 font-mono text-body-sm uppercase",
+        "inline-flex items-center gap-2xs rounded border border-border p-2xs font-mono text-body-sm uppercase",
         className,
       )}
     >
@@ -34,7 +34,7 @@ export function LanguageSwitch({
           href={option.href}
           lang={option.lang}
           aria-current={option.current ? "page" : undefined}
-          className="grid h-6.5 min-w-7.5 place-items-center rounded-xs text-foreground-muted no-underline hover:text-primary aria-[current=page]:bg-primary aria-[current=page]:text-primary-foreground"
+          className="grid h-toggle min-w-toggle-width place-items-center rounded-xs text-foreground-muted no-underline hover:text-primary aria-[current=page]:bg-primary aria-[current=page]:text-primary-foreground"
         >
           {option.label}
         </a>
