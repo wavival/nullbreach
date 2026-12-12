@@ -40,10 +40,10 @@ Use `pnpm run db:migrate` for committed migrations. Local secrets live in `web/.
 ## Conventions
 
 - Work branches: `feature/*`, `fix/*`, or `chore/*`.
-- Commits: `type(scope): message`, enforced locally by `commitlint.config.cjs` and reusable GitHub workflows.
+- Commits: `type(scope): message`, enforced by the shared config in `.commitlintrc.json`, run by lefthook on `commit-msg` and by reusable GitHub workflows.
 - Allowed types: `feat`, `fix`, `docs`, `style`, `refactor`, `perf`, `test`, `build`, `ci`, `chore`, `revert`.
-- Allowed scopes: `api`, `ui`, `db`, `auth`, `ci`, `deploy`, `docs`, `config`, `tests`, `security`, `deps`, `core`, `seo`, `a11y`, `billing`.
-- Commit headers and generated documentation must not contain em dashes (a local `no-em-dash` commitlint rule layered on top of the shared config).
+- Allowed scopes: `api`, `ui`, `db`, `auth`, `ci`, `deploy`, `docs`, `config`, `tests`, `security`, `deps`, `core`, `seo`, `a11y`, `billing`, `release`.
+- Commit headers and generated documentation must not contain em dashes. No tool checks it: apply it by hand.
 - Remove unused dependencies, variables, imports, routes, and documentation in the same change that makes them obsolete.
 
 ## Mandatory delivery flow

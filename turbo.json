@@ -82,5 +82,5 @@
       "cache": false
     }
   },
-  "globalPassThroughEnv": ["APP_ENV", "CI"]
+  "globalPassThroughEnv": ["APP_ENV", "CI", "PLAYWRIGHT_BROWSERS_PATH"]
 }

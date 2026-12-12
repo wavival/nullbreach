@@ -50,9 +50,9 @@ Use Conventional Commits in English:
 type(scope): message
 ```
 
-Allowed types: `feat`, `fix`, `chore`.
+Allowed types: `feat`, `fix`, `docs`, `style`, `refactor`, `perf`, `test`, `build`, `ci`, `chore`, `revert`.
 
-Allowed scopes: `api`, `ui`, `db`, `auth`, `ci`, `deploy`, `docs`, `config`, `tests`, `security`, `deps`, `core`.
+Allowed scopes: `api`, `ui`, `db`, `auth`, `ci`, `deploy`, `docs`, `config`, `tests`, `security`, `deps`, `core`, `seo`, `a11y`, `billing`, `release` (only for the release PR). Both lists come from the shared `@lumina-w/dev-standards/commitlint` config (`.commitlintrc.json`), run by lefthook on `commit-msg` and by the reusable GitHub workflows.
 
 Commit headers and generated documentation must not contain em dashes.
 
@@ -61,9 +61,9 @@ Commit headers and generated documentation must not contain em dashes.
 Branch protection for `dev`, `stg`, and `main` comes from `rules/flow.json` in `lumina-w/engineering-standards`, applied by its `repo-sync.yml` (this repo is listed under `personal_repos`). The checks come from these workflows:
 
 - branch flow validation (`validate-pr-base.yml`, thin caller of `lumina-w/engineering-standards`' `shared-validate-pr-base.yml`)
-- commitlint for every work commit and each promotion PR title (`commit-lint.yml`/`pr-title.yml`, thin callers of the same repo's `shared-commitlint.yml`/`shared-pr-title.yml`, with the local `commitlint.config.cjs`)
-- `ci / gate` (`ci.yml` calls `product-ci.yml`, which passes only when the `quality` job passed)
-- lint, format, TypeScript, Prisma validation, unit coverage, and Next.js build (the `quality` job of `ci.yml`)
+- commitlint for every work commit and each promotion PR title (`commit-lint.yml`/`pr-title.yml`, thin callers of the same repo's `shared-commitlint.yml`/`shared-pr-title.yml`, with the shared config in `.commitlintrc.json`)
+- `ci / gate` (`ci.yml` calls `product-ci.yml`, which fails when a job of `ci.yml` failed or was cancelled)
+- lint, format, TypeScript, Prisma validation, unit coverage and build of each component (the `web`, `ui`, `page` and `docs` jobs of `ci.yml`, run only when the PR touches that folder, `ui/` or a root file)
 - Playwright E2E tests
 - automated static review
 - secret scanning (`gitleaks.yml`, thin caller of `shared-gitleaks.yml`), dependency scanning (`security-scan.yml`, unchanged) and CodeQL (`codeql.yml`, thin caller of `shared-codeql.yml`, informational)
