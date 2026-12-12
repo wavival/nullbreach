@@ -40,7 +40,7 @@
     "@types/react": "19.3.3",
     "@types/react-dom": "19.3.0",
     "cookie": "2.0.2",
-    "eslint": "9.39.5",
+    "eslint": "10.16.0",
     "eslint-config-next": "16.5.1",
     "jest": "30.5.2",
     "jest-environment-jsdom": "30.5.2",
