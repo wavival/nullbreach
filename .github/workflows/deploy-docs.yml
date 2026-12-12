@@ -1,0 +1,58 @@
+name: Deploy docs
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [stg, main]
+    paths:
+      - "docs/**"
+      - "ui/**"
+      - "internal/api.md"
+      - "pnpm-lock.yaml"
+      - ".github/workflows/deploy-docs.yml"
+
+concurrency:
+  group: deploy-docs-${{ github.ref_name }}
+  cancel-in-progress: true
+
+permissions:
+  contents: read
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check docs deployment configuration
+        id: config
+        env:
+          VERCEL_ORG_ID: ${{ secrets.VERCEL_ORG_ID }}
+          VERCEL_DOCS_PROJECT_ID: ${{ secrets.VERCEL_DOCS_PROJECT_ID }}
+          VERCEL_TOKEN: ${{ secrets.VERCEL_TOKEN }}
+        run: |
+          if [ -z "$VERCEL_ORG_ID" ] || [ -z "$VERCEL_DOCS_PROJECT_ID" ] || [ -z "$VERCEL_TOKEN" ]; then
+            echo "::notice::Docs deployment skipped: set VERCEL_DOCS_PROJECT_ID once the docs Vercel project exists."
+            echo "enabled=false" >> "$GITHUB_OUTPUT"
+          else
+            echo "enabled=true" >> "$GITHUB_OUTPUT"
+          fi
+      - uses: actions/checkout@v4
+        if: steps.config.outputs.enabled == 'true'
+      - uses: actions/setup-node@v4
+        if: steps.config.outputs.enabled == 'true'
+        with:
+          node-version-file: .nvmrc
+      - if: steps.config.outputs.enabled == 'true'
+        run: corepack enable && pnpm install --frozen-lockfile
+      - name: Build docs and the ui Storybook
+        if: steps.config.outputs.enabled == 'true'
+        run: pnpm exec turbo run build --filter=@nullbreach/docs
+      - name: Deploy the static build
+        if: steps.config.outputs.enabled == 'true'
+        env:
+          VERCEL_ORG_ID: ${{ secrets.VERCEL_ORG_ID }}
+          VERCEL_PROJECT_ID: ${{ secrets.VERCEL_DOCS_PROJECT_ID }}
+          VERCEL_TOKEN: ${{ secrets.VERCEL_TOKEN }}
+          TARGET: ${{ github.ref_name == 'main' && 'production' || 'preview' }}
+        run: |
+          url="$(npm exec --yes vercel@59.26.0 -- deploy docs/dist --yes --target="$TARGET" --token="$VERCEL_TOKEN")"
+          echo "Docs deployed to $url ($TARGET)" >> "$GITHUB_STEP_SUMMARY"

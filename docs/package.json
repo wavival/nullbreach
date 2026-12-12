@@ -1,0 +1,34 @@
+{
+  "name": "@nullbreach/docs",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Preliminary NullBreach documentation site, with the @nullbreach/ui Storybook under /storybook.",
+  "type": "module",
+  "scripts": {
+    "dev": "astro dev --host ${DEV_HOST:-127.0.0.1} --port 4406 --strictPort",
+    "build": "astro build && node scripts/publish-storybook.mjs",
+    "preview": "astro preview --port 4406",
+    "lint": "echo 'not applicable: docs is checked by astro check and prettier'",
+    "typecheck": "astro check",
+    "test": "vitest run",
+    "test:unit": "vitest run",
+    "test:integration": "echo 'not applicable: docs has no integration tests'",
+    "test:coverage": "vitest run",
+    "test:e2e": "echo 'not applicable: docs has no e2e suite'",
+    "clean": "rm -rf dist .astro"
+  },
+  "dependencies": {
+    "@astrojs/react": "7.1.10",
+    "@nullbreach/ui": "workspace:^0.1.0",
+    "react": "19.3.1",
+    "react-dom": "19.3.1"
+  },
+  "devDependencies": {
+    "@astrojs/check": "0.9.12",
+    "@types/react": "19.3.3",
+    "@types/react-dom": "19.3.0",
+    "astro": "7.4.14",
+    "typescript": "5.9.3",
+    "vitest": "5.1.0"
+  }
+}
