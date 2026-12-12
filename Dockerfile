@@ -1,7 +1,7 @@
 # syntax=docker/dockerfile:1.29
 # One image for the whole workspace (Container Dependencies Standard):
 # deps -> dev (local, CI) -> build -> runtime (local production preview of web).
-ARG NODE_IMAGE=node:24-slim@sha256:115c0283a4266dd3efe6c0cd3841738842d8fd66fb8b4fd2eebbaee2ff7d27b8
+ARG NODE_IMAGE=node:26-slim@sha256:d1bc497dd8ceb2b022365a924f667bca16d1cfe64079911ede70f426a8346818
 
 FROM ${NODE_IMAGE} AS base
 ENV PNPM_HOME=/pnpm \
