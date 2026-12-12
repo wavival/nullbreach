@@ -19,7 +19,7 @@ import {
 } from "@nullbreach/ui";
 
 const REPOSITORY_URL = "https://github.com/wavival/nullbreach";
-const API_DOCS_URL = `${REPOSITORY_URL}/blob/dev/internal/api.md`;
+const API_DOCS_URL = `${REPOSITORY_URL}/blob/dev/web/docs/api.md`;
 
 type LoginFormProps = { locale: "en" | "es"; googleEnabled: boolean };
 

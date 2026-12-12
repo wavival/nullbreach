@@ -26,6 +26,15 @@ Install, test, lint and migrate inside the `web` service (`docker compose run --
 
 Replace the safe placeholders in `web/.env.local` with local-only credentials. Never commit that file.
 
+| Variable                                                   | Used for                                                                                                           |
+| ---------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------ |
+| `APP_ENV`                                                  | `local` on a workstation. `infra:nuke`, `db:reset` and `db:restore` run only when it is `local` and you type `yes` |
+| `DATABASE_URL`                                             | Prisma Postgres connection                                                                                         |
+| `NEXTAUTH_SECRET`, `NEXTAUTH_URL`                          | NextAuth session signing and the public product URL                                                                |
+| `GOOGLE_CLIENT_ID`, `GOOGLE_CLIENT_SECRET`                 | Optional Google sign-in                                                                                            |
+| `BREVO_API_KEY`, `BREVO_SENDER_EMAIL`, `BREVO_SENDER_NAME` | Password-reset email; without them local development logs the reset URL                                            |
+| `OPENAI_API_KEY`, `OPENAI_MODEL`                           | Server-side code analysis and chat                                                                                 |
+
 ## Branches
 
 Create every work branch from an up-to-date `dev` branch:
@@ -48,13 +57,13 @@ fix(api): reject oversized chat questions
 chore(docs): document the health endpoint
 ```
 
-Enforced by `commitlint.config.cjs` and reusable GitHub workflows.
+Enforced by the shared config in `.commitlintrc.json`, run by lefthook on `commit-msg` (installed by `pnpm run setup`) and by reusable GitHub workflows.
 
 Allowed types are `feat`, `fix`, `docs`, `style`, `refactor`, `perf`, `test`, `build`, `ci`, `chore`, and `revert`.
 
-Allowed scopes are `api`, `ui`, `db`, `auth`, `ci`, `deploy`, `docs`, `config`, `tests`, `security`, `deps`, `core`, `seo`, `a11y`, and `billing`.
+Allowed scopes are `api`, `ui`, `db`, `auth`, `ci`, `deploy`, `docs`, `config`, `tests`, `security`, `deps`, `core`, `seo`, `a11y`, `billing` and `release` (only for the release PR).
 
-Do not use em dashes in commit headers or generated documentation. Local hooks and CI enforce branch names, commit format, and common secret patterns.
+Do not use em dashes in commit headers or generated documentation; no tool checks it. The lefthook `pre-commit` hook formats staged files with each component's Prettier, `commit-msg` checks the format, and CI adds secret scanning (gitleaks).
 
 ## Verification
 
@@ -73,7 +82,7 @@ Review the full diff for accidental credentials, generated files, dead code, sta
 ## Pull requests
 
 1. Open work PRs only against `dev`.
-2. Wait for branch validation, commitlint, quality, coverage, build, E2E, static review, dependency audit, and secret scanning. Commitlint validates all work commits and the title of promotion PRs.
+2. Wait for branch validation, commitlint, `ci / gate` (lint, format, typecheck, coverage and build of each component the PR touches), E2E, static review, dependency audit, and secret scanning. Commitlint validates all work commits and the title of promotion PRs.
 3. Merge only after every required check succeeds.
 4. Promote with `dev -> stg`, then `stg -> main`.
 5. Do not merge a promotion while any check or applicable deployment is incomplete.
@@ -94,13 +103,17 @@ Never rewrite an applied migration. Deployment workflows run `prisma migrate dep
 
 ## API changes
 
-Update [internal/api.md](internal/api.md) whenever a route, method, authentication rule, request body, response body, limit, or status code changes. Update `.env.example`, README, CLAUDE, AGENTS, and DESIGN when their documented contract changes. Changes to `page/` must pass `pnpm run typecheck --filter=@nullbreach/page` and remain static, accessible, and indexable.
+Update [web/docs/api.md](web/docs/api.md) whenever a route, method, authentication rule, request body, response body, limit, or status code changes. Update `.env.example`, README, CLAUDE, AGENTS, and DESIGN when their documented contract changes. Changes to `page/` must pass `pnpm run typecheck --filter=@nullbreach/page` and remain static, accessible, and indexable.
 
 ## Interface changes
 
 `web`, `page` and `docs` build their interface only from `@nullbreach/ui` (`ui/`). Do not style a local look-alike of a component: when one is missing, add it to `ui/` with a story, a unit test and an entry in `ui/e2e/a11y.spec.ts`, then use it. Before opening the PR run `pnpm --filter @nullbreach/ui run test:e2e`, which checks every story against WCAG 2.2 AA. `page` and `docs` render the components at build time only: never add a `client:*` directive.
 
-`docs/` is a preliminary, noindex site. It renders the API reference from `internal/api.md`, so keep that file the single source.
+`docs/` is a preliminary, noindex site. It renders the API reference from `web/docs/api.md`, so keep that file the single source.
+
+## Releases
+
+Each component (`web`, `ui`, `page`, `docs`) has its own version, `CHANGELOG.md` and tag, `<component>-vX.Y.Z`. Add your entry under `## Unreleased` in the changelog of the folder you changed. `release.yml` publishes a `-rc.N` pre-release when `stg` moves and the final version when `main` moves, then opens a `chore(release)` PR into `dev` that writes the changelog sections, the `package.json` versions and `docs/versions.json`. `pnpm run release:dry` runs it as a dry run. It needs the `lumina-w-release` App on this repository (`RELEASE_APP_CLIENT_ID` variable, `RELEASE_APP_PRIVATE_KEY` secret); without them it skips with a notice.
 
 ## Security reports
 

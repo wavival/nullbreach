@@ -27,6 +27,8 @@
   --nb-color-secondary-hover: #2563eb;
   --nb-color-secondary-active: #1d4ed8;
 
+  --nb-color-keyword: #a78bfa;
+
   --nb-color-danger: #f87171;
   --nb-color-success: #34d399;
 
@@ -39,6 +41,8 @@
   --nb-font-mono: "JetBrains Mono", ui-monospace, monospace;
 
   --nb-text-h1: clamp(2rem, 5vw, 3.5rem);
+  --nb-text-display: clamp(1.8rem, 4vw, 2.8rem);
+  --nb-text-display-sm: clamp(1.5rem, 3.4vw, 2.2rem);
   --nb-text-h2: 28px;
   --nb-text-h3: 24px;
   --nb-text-h4: 20px;
@@ -55,6 +59,9 @@
   --nb-space-2xl: 32px;
   --nb-space-3xl: 48px;
   --nb-space-4xl: 64px;
+  --nb-space-section: clamp(3.5rem, 8vw, 6rem);
+
+  --nb-width-content: 1100px;
 
   --nb-radius: 4px;
   --nb-radius-pill: 9999px;

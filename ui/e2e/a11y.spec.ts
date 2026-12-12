@@ -19,6 +19,11 @@ const STORIES = [
   "molecules-windowframe--document",
   "organisms-siteheader--header",
   "organisms-siteheader--footer",
+  "templates-landing--header",
+  "templates-landing--hero",
+  "templates-landing--features",
+  "templates-landing--steps",
+  "templates-landing--profile",
 ];
 
 test.describe("WCAG 2.2 AA", () => {

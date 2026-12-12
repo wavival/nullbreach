@@ -2,6 +2,13 @@ name: Feature request
 description: Propose a product improvement.
 labels: ["type: feature"]
 body:
+  - type: dropdown
+    id: component
+    attributes:
+      label: Component
+      description: The folder the change belongs to.
+      options: [web, page, ui, docs, repository]
+    validations: { required: true }
   - type: textarea
     attributes: { label: Description }
     validations: { required: true }

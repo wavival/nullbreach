@@ -1,8 +1,0 @@
-#!/usr/bin/env bash
-set -euo pipefail
-
-if [[ "${SKIP_HOOKS:-}" == "true" ]]; then
-  exit 0
-fi
-
-pnpm exec commitlint --edit "$1"

@@ -39,6 +39,6 @@ NullBreach is not a commercial security service. Its output is guidance and does
 - [Public site](https://www.wavival.dev/nullbreach)
 - [English site](https://www.wavival.dev/nullbreach/en)
 - [Repository](https://github.com/wavival/nullbreach)
-- [API reference](api.md)
+- [API reference](/web/docs/api.md)
 - [Swagger UI](https://www.wavival.dev/nullbreach/swagger)
 - [OpenAPI document](https://www.wavival.dev/nullbreach/api/openapi)

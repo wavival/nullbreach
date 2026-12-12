@@ -26,6 +26,7 @@
   --color-foreground-muted: var(--nb-color-muted);
   --color-foreground-subtle: var(--nb-color-subtle);
   --color-border: var(--nb-color-border);
+  --color-keyword: var(--nb-color-keyword);
   --color-danger: var(--nb-color-danger);
   --color-success: var(--nb-color-success);
   --color-severity-critical: var(--nb-color-severity-critical);
@@ -46,6 +47,8 @@
   --spacing-3xl: var(--nb-space-3xl);
   --spacing-4xl: var(--nb-space-4xl);
   --spacing-navbar: var(--nb-space-4xl);
+  --spacing-section: var(--nb-space-section);
+  --container-content: var(--nb-width-content);
 
   --radius-xs: var(--nb-radius);
   --radius-sm: var(--nb-radius);
@@ -83,5 +86,41 @@
   --text-code: var(--nb-text-code);
   --text-code--line-height: 1.5;
 
+  --text-display: var(--nb-text-display);
+  --text-display--line-height: 1.14;
+  --text-display--letter-spacing: -0.045em;
+  --text-display--font-weight: 600;
+  --text-display-sm: var(--nb-text-display-sm);
+  --text-display-sm--line-height: 1.2;
+  --text-display-sm--font-weight: 600;
+
   --ease-out-expo: var(--nb-ease-out);
+
+  --animate-blink: nb-blink 1.1s steps(1) infinite;
+  --animate-type: nb-type 0.7s steps(12, end) forwards;
+  --animate-fill: nb-fill 1.8s ease-out both;
+
+  @keyframes nb-blink {
+    0%,
+    49% {
+      opacity: 1;
+    }
+    50%,
+    100% {
+      opacity: 0;
+    }
+  }
+  @keyframes nb-type {
+    from {
+      width: 0;
+    }
+    to {
+      width: 12ch;
+    }
+  }
+  @keyframes nb-fill {
+    from {
+      width: 0;
+    }
+  }
 }

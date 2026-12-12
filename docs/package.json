@@ -8,13 +8,18 @@
     "dev": "astro dev --host ${DEV_HOST:-127.0.0.1} --port 4406 --strictPort",
     "build": "astro build && node scripts/publish-storybook.mjs",
     "preview": "astro preview --port 4406",
-    "lint": "echo 'not applicable: docs is checked by astro check and prettier'",
+    "lint": "eslint . --max-warnings=0",
+    "lint:fix": "eslint . --fix",
+    "format": "prettier --write .",
+    "format:check": "prettier --check .",
     "typecheck": "astro check",
     "test": "vitest run",
     "test:unit": "vitest run",
     "test:integration": "echo 'not applicable: docs has no integration tests'",
-    "test:coverage": "vitest run",
+    "test:watch": "vitest",
+    "test:coverage": "vitest run --coverage",
     "test:e2e": "echo 'not applicable: docs has no e2e suite'",
+    "storybook:build": "echo 'not applicable: docs has no Storybook (ui owns it)'",
     "clean": "rm -rf dist .astro"
   },
   "dependencies": {
@@ -27,8 +32,14 @@
     "@astrojs/check": "0.9.12",
     "@types/react": "19.3.3",
     "@types/react-dom": "19.3.0",
+    "@vitest/coverage-v8": "5.1.0",
     "astro": "7.4.14",
+    "eslint": "10.14.0",
+    "eslint-plugin-astro": "3.2.1",
+    "prettier": "3.10.2",
+    "prettier-plugin-astro": "1.1.2",
     "typescript": "5.9.3",
+    "typescript-eslint": "8.72.2",
     "vitest": "5.1.0"
   }
 }

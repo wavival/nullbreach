@@ -12,6 +12,7 @@ allowBuilds:
   "@prisma/engines": false
   prisma: false
   esbuild: true
+  lefthook: true
 
 # astro 7.4.14 compiles with @astrojs/compiler-rs 0.5.3, while
 # @astrojs/vite-plugin-astro 0.1.5 pulls 0.6.0 and the two disagree on script
