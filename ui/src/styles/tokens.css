@@ -1,0 +1,83 @@
+/*
+ * NullBreach foundation tokens. Framework-neutral custom properties, usable
+ * from React, Next.js and Astro without JavaScript. NullBreach has a single
+ * dark theme: these values are the only source of colour, type, spacing,
+ * radius, shadow and motion for every surface.
+ */
+:root {
+  color-scheme: dark;
+
+  --nb-color-bg: #0f172a;
+  --nb-color-bg-deep: #0b1220;
+  --nb-color-surface: #111c30;
+  --nb-color-surface-alt: #1e293b;
+  --nb-color-border: #334155;
+  --nb-color-ink: #f1f5f9;
+  --nb-color-muted: #94a3b8;
+  --nb-color-subtle: #8494aa;
+
+  --nb-color-primary: #38bdf8;
+  --nb-color-primary-hover: #0ea5e9;
+  --nb-color-primary-active: #0284c7;
+  --nb-color-primary-on: #0b1220;
+  --nb-color-primary-glow: rgb(56 189 248 / 0.5);
+  --nb-color-primary-grid: rgb(56 189 248 / 0.03);
+
+  --nb-color-secondary: #3b82f6;
+  --nb-color-secondary-hover: #2563eb;
+  --nb-color-secondary-active: #1d4ed8;
+
+  --nb-color-danger: #f87171;
+  --nb-color-success: #34d399;
+
+  --nb-color-severity-critical: #fb7185;
+  --nb-color-severity-high: #fbbf24;
+  --nb-color-severity-medium: #60a5fa;
+  --nb-color-severity-low: #38bdf8;
+
+  --nb-font-sans: Inter, ui-sans-serif, system-ui, sans-serif;
+  --nb-font-mono: "JetBrains Mono", ui-monospace, monospace;
+
+  --nb-text-h1: clamp(2rem, 5vw, 3.5rem);
+  --nb-text-h2: 28px;
+  --nb-text-h3: 24px;
+  --nb-text-h4: 20px;
+  --nb-text-body-lg: 16px;
+  --nb-text-body: 14px;
+  --nb-text-body-sm: 12px;
+  --nb-text-code: 13px;
+
+  --nb-space-xs: 4px;
+  --nb-space-sm: 8px;
+  --nb-space-md: 12px;
+  --nb-space-lg: 16px;
+  --nb-space-xl: 24px;
+  --nb-space-2xl: 32px;
+  --nb-space-3xl: 48px;
+  --nb-space-4xl: 64px;
+
+  --nb-radius: 4px;
+  --nb-radius-pill: 9999px;
+
+  --nb-shadow-medium: 0 8px 12px rgb(0 0 0 / 0.4);
+  --nb-shadow-large: 0 12px 24px rgb(0 0 0 / 0.5);
+  --nb-shadow-glow: 0 12px 30px -12px rgb(56 189 248 / 0.35);
+
+  --nb-motion-fast: 150ms;
+  --nb-motion-base: 280ms;
+  --nb-ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+
+  --nb-gradient-page: linear-gradient(
+    135deg,
+    var(--nb-color-bg) 0%,
+    var(--nb-color-surface-alt) 50%,
+    var(--nb-color-bg) 100%
+  );
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :root {
+    --nb-motion-fast: 0.001ms;
+    --nb-motion-base: 0.001ms;
+  }
+}

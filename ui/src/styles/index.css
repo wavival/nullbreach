@@ -1,0 +1,9 @@
+/*
+ * Source of the precompiled styles.css: tokens plus the utilities the
+ * components use. No preflight, so it never resets a consumer's base styles.
+ */
+@layer theme, base, components, utilities;
+@import "tailwindcss/theme.css" layer(theme);
+@import "tailwindcss/utilities.css" layer(utilities);
+@import "@/styles/tokens.css";
+@import "@/styles/theme.css";

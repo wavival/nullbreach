@@ -1,0 +1,105 @@
+@import "tailwindcss";
+@import "@nullbreach/ui/theme.css";
+@import "@nullbreach/ui/styles.css";
+
+/*
+ * Product-level layout and motion only. Colours, type and components come
+ * from @nullbreach/ui; nothing here defines a visual element of its own.
+ */
+
+body {
+  margin: 0;
+  color: var(--nb-color-ink);
+  font-family: var(--nb-font-sans);
+  background: var(--nb-gradient-page);
+  background-attachment: fixed;
+}
+
+:focus-visible {
+  outline: 2px solid var(--nb-color-primary);
+  outline-offset: 3px;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  html {
+    scroll-behavior: smooth;
+    scroll-padding-top: var(--nb-space-4xl);
+  }
+}
+
+.grid-backdrop {
+  min-height: 100vh;
+  background-image:
+    linear-gradient(0deg, var(--nb-color-primary-grid) 1px, transparent 1px),
+    linear-gradient(90deg, var(--nb-color-primary-grid) 1px, transparent 1px);
+  background-size: 40px 40px;
+}
+
+.app-shell {
+  display: flex;
+  flex-direction: column;
+}
+
+.app-main {
+  width: min(100%, 88rem);
+  flex: 1;
+  margin-inline: auto;
+  padding: var(--nb-space-2xl)
+    clamp(var(--nb-space-lg), 3vw, var(--nb-space-2xl));
+}
+
+.terminal-enter {
+  animation: terminal-enter var(--nb-motion-base) var(--nb-ease-out) both;
+}
+
+.route-transition {
+  animation: route-transition 180ms ease-out both;
+}
+
+.loading-dots {
+  display: inline-block;
+  width: 1.5em;
+  overflow: hidden;
+  vertical-align: bottom;
+  animation: loading-dots 900ms steps(4, end) infinite;
+}
+
+@keyframes terminal-enter {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes route-transition {
+  from {
+    opacity: 0.86;
+    transform: translateY(4px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes loading-dots {
+  from {
+    width: 0;
+  }
+  to {
+    width: 1.5em;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.001ms !important;
+    transition-duration: 0.001ms !important;
+  }
+}

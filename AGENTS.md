@@ -40,7 +40,7 @@ Automatic Git deployments are disabled. GitHub Actions is the only deployment pa
 
 Staging and production must never share a Prisma Postgres resource, session secret, or OpenAI API key. Production uses `prisma-postgres-amber-crystal`; staging uses `nullbreach-stg-postgres`.
 
-The public surface is mounted at `/nullbreach` under `wavival-dev`. The build publishes the Astro landing, English landing, sitemap, and robots from `apps/landing/` as static files, while the root Next.js application owns `/nullbreach/:path*` product routes. Keep the parent routing contract, `lib/paths.ts`, Next.js rewrites, NextAuth configuration, browser links, and API calls aligned with that public base path.
+The public surface is mounted at `/nullbreach` under `wavival-dev`. The build publishes the Astro landing, English landing, sitemap, and robots from `page/` as static files, while the Next.js application in `web/` owns `/nullbreach/:path*` product routes. Keep the parent routing contract, `web/lib/paths.ts`, Next.js rewrites, NextAuth configuration, browser links, and API calls aligned with that public base path.
 
 ## Commit convention
 
@@ -69,11 +69,11 @@ Branch protection for `dev`, `stg`, and `main` comes from `rules/flow.json` in `
 - secret scanning (`gitleaks.yml`, thin caller of `shared-gitleaks.yml`), dependency scanning (`security-scan.yml`, unchanged) and CodeQL (`codeql.yml`, thin caller of `shared-codeql.yml`, informational)
 - successful staging deployment before production promotion
 
-Use Node.js 24.x and npm 11 or newer. The stack is Astro, Next.js App Router, React, TypeScript, Prisma ORM, Prisma Postgres, NextAuth, Jest, Playwright, GitHub Actions, and Vercel.
+Use Node.js 24.x and pnpm 11. The repository is a pnpm workspace (`web`, `page`, `ui`, `docs`) run through Turborepo. The stack is Astro, Next.js App Router, React, TypeScript, Prisma ORM, Prisma Postgres, NextAuth, Jest, Playwright, GitHub Actions, and Vercel.
 
 ## Documentation
 
-Keep `README.md`, `CLAUDE.md`, `CONTRIBUTING.md`, `DESIGN.md`, `docs/api.md`, and `.env.example` in English and synchronized with behavior. Remove stale instructions in the same change that invalidates them.
+Keep `README.md`, `CLAUDE.md`, `CONTRIBUTING.md`, `DESIGN.md`, `internal/api.md`, and `.env.example` in English and synchronized with behavior. Remove stale instructions in the same change that invalidates them.
 
 ## Cleanup after merge
 

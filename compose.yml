@@ -1,0 +1,71 @@
+# Local development (Container Dependencies Standard, rule 5). Ports come from
+# rules/environments.json of lumina-w/engineering-standards (product nullbreach).
+#   docker compose up --build          web, page and the local database
+#   docker compose run --rm web pnpm run check
+name: nullbreach
+
+x-workspace: &workspace
+  build:
+    context: .
+    target: dev
+  working_dir: /repo
+  environment:
+    DEV_HOST: 0.0.0.0
+    CI: ${CI:-}
+  volumes:
+    - .:/repo
+    # Anonymous volumes keep the image's dependencies; renewed on --build.
+    - /repo/node_modules
+    - /repo/web/node_modules
+    - /repo/page/node_modules
+    - /repo/ui/node_modules
+    - /repo/docs/node_modules
+
+services:
+  db:
+    image: postgres:17-alpine@sha256:69bacad2d537e24ac7f3e54cf875c3f0c2e8a985a40db3f63d27ab777748cd67
+    environment:
+      POSTGRES_USER: nullbreach
+      POSTGRES_PASSWORD: nullbreach
+      POSTGRES_DB: nullbreach
+    ports:
+      - "55470:5432"
+    volumes:
+      - db-data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U nullbreach"]
+      interval: 5s
+      retries: 10
+
+  web:
+    <<: *workspace
+    command: pnpm --filter @nullbreach/web dev
+    env_file:
+      - path: web/.env.local
+        required: false
+    ports:
+      - "3002:3002"
+    depends_on:
+      db:
+        condition: service_healthy
+
+  page:
+    <<: *workspace
+    command: pnpm --filter @nullbreach/page dev
+    ports:
+      - "4329:4329"
+
+  ui:
+    <<: *workspace
+    command: pnpm --filter @nullbreach/ui dev
+    ports:
+      - "6025:6025"
+
+  docs:
+    <<: *workspace
+    command: pnpm --filter @nullbreach/docs dev
+    ports:
+      - "4406:4406"
+
+volumes:
+  db-data:

@@ -19,9 +19,9 @@ jobs:
         with: { fetch-depth: 0 }
       - uses: actions/setup-node@v4
         with:
-          node-version: 24
-          cache: npm
-      - run: npm ci --ignore-scripts
+          node-version-file: .nvmrc
+      - run: corepack enable
+      - run: pnpm install --frozen-lockfile
       - name: Fail if an environment file is tracked
         run: |
           if git ls-files | grep -Ev '(^|/)\.env\.example$' | grep -Eq '(^|/)\.env($|\.)'; then
@@ -29,4 +29,4 @@ jobs:
             exit 1
           fi
       - name: Dependency audit (critical severity)
-        run: npm audit --audit-level=critical
+        run: pnpm audit --audit-level=critical

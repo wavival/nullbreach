@@ -12,9 +12,9 @@ The browser communicates only with the Next.js application. Route handlers call 
 
 ```text
 Browser
-  -> Public Astro landing (`apps/landing/`)
-  -> Next.js frontend (`app/`, `components/`)
-  -> Next.js backend (`app/api/`, `lib/`, `prisma/`)
+  -> Public Astro landing (`page/`)
+  -> Next.js frontend (`web/app/`, `web/components/`)
+  -> Next.js backend (`web/app/api/`, `web/lib/`, `web/prisma/`)
      -> NextAuth session validation
      -> Prisma ORM -> Prisma Postgres
      -> OpenAI Responses API
@@ -23,18 +23,20 @@ Browser
 
 ## Product boundaries
 
-The repository contains two deployable surfaces:
+The repository contains two deployments: the product deployment (landing, frontend and backend, one Vercel project) and the documentation site.
 
-- Landing: `apps/landing/`, public, bilingual, static, indexable, and independent from authenticated state.
+- Landing: `page/`, public, bilingual, static, indexable, and independent from authenticated state.
 - Frontend: authentication screens and the protected chat and analysis workspace.
 - Backend: route handlers, authentication callbacks, validation, provider clients, persistence, and migrations.
+- Documentation: `docs/`, preliminary, static, noindex, deployed to its own Vercel project with the `ui/` Storybook under `/storybook`.
+- Design system: `ui/` (`@nullbreach/ui`), an internal package that every surface renders its interface from. It is not deployed on its own.
 
 The build publishes the exact Astro landing paths as static files in the Next.js deployment, while nested product paths are served by Next.js. Both surfaces preserve the `/nullbreach` public base path.
 
 ## Brand identity
 
 - Tone: direct, calm, technical, and useful. Explain risk without fear-based copy.
-- Visual system: dark navy surfaces, cyan accents, monospace details, strong spacing, and accessible contrast.
+- Visual system: dark navy surfaces, cyan accents, monospace details, strong spacing, and accessible contrast. The tokens (`--nb-*`) and components live in `@nullbreach/ui`, checked against WCAG 2.2 AA with axe.
 - Landing: one clear `h1`, structured sections, visible focus states, reduced-motion support, semantic landmarks, canonical URLs, Open Graph metadata, and JSON-LD.
 - Author presence: use the portfolio portrait of Valentina Ramírez with descriptive alternative text and link to `wavival.dev`.
 
@@ -43,14 +45,14 @@ The build publishes the exact Astro landing paths as static files in the Next.js
 - Client components own forms, navigation, and rendering state.
 - Server components protect authenticated pages and load session state.
 - Route handlers validate untrusted JSON before database or AI operations.
-- `proxy.ts` rejects unauthenticated access to private API paths before route execution.
+- `web/proxy.ts` rejects unauthenticated access to private API paths before route execution.
 - Route handlers repeat authorization checks as defense in depth.
-- `lib/openai.ts` is the only OpenAI client boundary.
-- `lib/prisma.ts` owns the shared Prisma client lifecycle.
+- `web/lib/openai.ts` is the only OpenAI client boundary.
+- `web/lib/prisma.ts` owns the shared Prisma client lifecycle.
 - Vercel Web Analytics is mounted once in the root layout.
 - Public metadata, sitemap, robots rules, and localized alternates are defined at the route layer. Authentication and protected layouts are explicitly `noindex`.
 - The landing uses semantic landmarks, one primary heading, associated labels, keyboard focus styles, a skip link, optimized local imagery, and reduced-motion behavior.
-- `app/template.tsx` provides a short navigation transition and `app/loading.tsx` provides the pending state without adding a client-side routing library. Both are disabled effectively for users who request reduced motion.
+- `web/app/template.tsx` provides a short navigation transition and `web/app/loading.tsx` provides the pending state without adding a client-side routing library. Both are disabled effectively for users who request reduced motion.
 
 Production uses the Vercel Marketplace Prisma Postgres resource `prisma-postgres-amber-crystal`; staging uses the independent `nullbreach-stg-postgres` resource. The application consumes the active environment's server-side `DATABASE_URL`. Integration-managed `STORAGE_*` variables are deployment metadata and are not application API contracts.
 
@@ -68,7 +70,7 @@ Production uses the Vercel Marketplace Prisma Postgres resource `prisma-postgres
 
 The application uses same-origin JSON route handlers. Private routes require a valid NextAuth session cookie. Input limits are enforced before invoking paid services or writing persistent data. Responses use explicit HTTP status codes and a stable `{ "error": "..." }` error shape.
 
-The complete contract is in [docs/api.md](docs/api.md).
+The complete contract is in [internal/api.md](internal/api.md).
 
 ## Security controls
 

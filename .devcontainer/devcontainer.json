@@ -1,0 +1,19 @@
+{
+  "name": "NullBreach",
+  "dockerComposeFile": ["../compose.yml"],
+  "service": "web",
+  "runServices": ["db", "web", "page", "ui", "docs"],
+  "workspaceFolder": "/repo",
+  "shutdownAction": "stopCompose",
+  "postCreateCommand": "bash scripts/install-git-hooks.sh",
+  "customizations": {
+    "vscode": {
+      "extensions": [
+        "dbaeumer.vscode-eslint",
+        "esbenp.prettier-vscode",
+        "astro-build.astro-vscode",
+        "Prisma.prisma"
+      ]
+    }
+  }
+}

@@ -1,0 +1,60 @@
+---
+import { Prose, SiteFooter, SiteHeader, SkipLink } from "@nullbreach/ui";
+import "@/styles/docs.css";
+import { NAVIGATION, isCurrent } from "@/navigation";
+
+interface Props {
+  frontmatter?: { title?: string; description?: string };
+  title?: string;
+  description?: string;
+}
+
+const { frontmatter = {} } = Astro.props;
+const title = Astro.props.title ?? frontmatter.title ?? "Documentation";
+const description =
+  Astro.props.description ??
+  frontmatter.description ??
+  "NullBreach developer documentation.";
+const items = NAVIGATION.map((item) => ({
+  ...item,
+  current: isCurrent(item.href, Astro.url.pathname),
+}));
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="description" content={description} />
+    <meta name="robots" content="noindex, nofollow" />
+    <title>{`${title} | NullBreach docs`}</title>
+  </head>
+  <body>
+    <SkipLink />
+    <SiteHeader
+      brandHref="/"
+      navLabel="Documentation"
+      items={[
+        ...items,
+        { label: "storybook", href: "/storybook/" },
+        {
+          label: "repository",
+          href: "https://github.com/wavival/nullbreach",
+          external: true,
+        },
+      ]}
+    />
+    <main id="main">
+      <Prose>
+        <slot />
+      </Prose>
+    </main>
+    <SiteFooter
+      brandHref="/"
+      tagline="Preliminary documentation. Not indexed."
+      groups={[]}
+      bottom={`MIT · © ${new Date().getFullYear()} NullBreach`}
+    />
+  </body>
+</html>
