@@ -7,6 +7,10 @@
 - Local: `http://localhost:3000/nullbreach/api`
 - Staging: `https://nullbreach-git-stg-wavivals-projects.vercel.app/nullbreach/api`
 
+Interactive Swagger UI: `https://wavival.dev/nullbreach/swagger`
+
+OpenAPI document: `https://wavival.dev/nullbreach/api/openapi`
+
 All request and response bodies use JSON unless stated otherwise. Authentication uses the NextAuth session cookie issued by the same origin.
 
 ## Error format

@@ -10,6 +10,7 @@ export default function LoginPage() {
   const router = useRouter();
   const [error, setError] = useState<string | null>(null);
   const [loading, setLoading] = useState(false);
+  const [googleLoading, setGoogleLoading] = useState(false);
   async function submit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
     setLoading(true);
@@ -23,6 +24,10 @@ export default function LoginPage() {
     setLoading(false);
     if (result?.error) setError("Invalid email or password.");
     else router.push(appPath("/dashboard"));
+  }
+  async function continueWithGoogle() {
+    setGoogleLoading(true);
+    await signIn("google", { callbackUrl: appPath("/dashboard") });
   }
   return (
     <main className="grid min-h-screen place-items-center p-6">
@@ -56,6 +61,14 @@ export default function LoginPage() {
           className="w-full rounded bg-cyan-500 p-2 font-semibold text-slate-950 disabled:opacity-50"
         >
           {loading ? "Signing in…" : "Sign in"}
+        </button>
+        <button
+          type="button"
+          disabled={loading || googleLoading}
+          onClick={continueWithGoogle}
+          className="w-full rounded border border-slate-600 p-2 font-semibold disabled:opacity-50"
+        >
+          {googleLoading ? "Connecting…" : "Continue with Google"}
         </button>
         <p className="text-sm text-slate-400">
           New here?{" "}

@@ -13,6 +13,7 @@ The application is a single Next.js deployment containing the UI, authentication
 - Vercel project: [wavivals-projects/nullbreach](https://vercel.com/wavivals-projects/nullbreach)
 - API reference: [docs/api.md](docs/api.md)
 - Production health: [`/nullbreach/api/health`](https://wavival.dev/nullbreach/api/health)
+- Swagger UI: [`/nullbreach/swagger`](https://wavival.dev/nullbreach/swagger)
 
 Staging uses the Vercel `preview` environment with variables scoped to the `stg` branch. Production uses the Vercel `production` environment and the `main` branch. They use separate Prisma Postgres resources and separate secrets. Automatic Git deployments are disabled, so other branches do not create Vercel deployments.
 
@@ -71,13 +72,15 @@ The committed `.env.example` documents every application variable. `.env.local` 
 
 ## Environment variables
 
-| Variable          | Classification | Required | Source                                   |
-| ----------------- | -------------- | -------- | ---------------------------------------- |
-| `DATABASE_URL`    | Secret         | Yes      | Prisma Postgres connection URI           |
-| `NEXTAUTH_SECRET` | Secret         | Yes      | `openssl rand -base64 32`                |
-| `NEXTAUTH_URL`    | Normal         | Yes      | Full `/nullbreach/api/auth` endpoint URL |
-| `OPENAI_API_KEY`  | Secret         | Yes      | OpenAI API key dashboard                 |
-| `OPENAI_MODEL`    | Normal         | Yes      | Supported OpenAI model identifier        |
+| Variable               | Classification | Required         | Source                                   |
+| ---------------------- | -------------- | ---------------- | ---------------------------------------- |
+| `DATABASE_URL`         | Secret         | Yes              | Prisma Postgres connection URI           |
+| `NEXTAUTH_SECRET`      | Secret         | Yes              | `openssl rand -base64 32`                |
+| `NEXTAUTH_URL`         | Normal         | Yes              | Full `/nullbreach/api/auth` endpoint URL |
+| `GOOGLE_CLIENT_ID`     | Secret         | For Google OAuth | Google OAuth web client ID               |
+| `GOOGLE_CLIENT_SECRET` | Secret         | For Google OAuth | Google OAuth web client secret           |
+| `OPENAI_API_KEY`       | Secret         | Yes              | OpenAI API key dashboard                 |
+| `OPENAI_MODEL`         | Normal         | Yes              | Supported OpenAI model identifier        |
 
 Vercel injects `DATABASE_URL`, `STORAGE_DATABASE_URL`, `STORAGE_PRISMA_DATABASE_URL`, and `STORAGE_POSTGRES_URL` from the connected Prisma Postgres resource. Production uses `prisma-postgres-amber-crystal`; staging uses `nullbreach-stg-postgres`. Application code reads only `DATABASE_URL`; the `STORAGE_*` names remain managed by the integration and must not be copied into client-side variables.
 
