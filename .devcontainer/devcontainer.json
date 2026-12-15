@@ -5,7 +5,7 @@
   "runServices": ["db", "web", "page", "ui", "docs"],
   "workspaceFolder": "/repo",
   "shutdownAction": "stopCompose",
-  "postCreateCommand": "bash scripts/install-git-hooks.sh",
+  "postCreateCommand": "pnpm exec lefthook install",
   "customizations": {
     "vscode": {
       "extensions": [

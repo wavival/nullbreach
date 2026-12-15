@@ -1,6 +1,6 @@
 import { forwardRef, type TextareaHTMLAttributes } from "react";
 import { cn } from "@/lib/cn";
-import { inputClasses } from "@/atoms/input";
+import { inputClasses } from "@/lib/field";
 
 export interface TextareaProps extends TextareaHTMLAttributes<HTMLTextAreaElement> {
   /** Monospaced text, for source code. */

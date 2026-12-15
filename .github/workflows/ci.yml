@@ -1,57 +1,158 @@
+# CI for the NullBreach monorepo (monorepo standard). `changes` decides which
+# components a PR touches; each component job runs the same Turborepo tasks as
+# `pnpm run verify`, scoped to that component. Branch protection requires only
+# `ci / gate` (product-ci.yml), so a skipped component never blocks a merge
+# and a failed or cancelled one always does. Pushes and manual runs check
+# every component.
+
 name: CI
 
 on:
   workflow_dispatch:
   push:
-    branches: [dev, stg, "feature/**", "fix/**", "chore/**"]
+    branches: [dev, stg]
   pull_request:
     branches: [dev, stg, main]
 
 permissions:
   contents: read
-  pull-requests: write
+
+concurrency:
+  group: ci-${{ github.event.pull_request.number || github.ref }}
+  cancel-in-progress: true
+
+env:
+  DATABASE_URL: postgresql://ci:ci@localhost:5432/nullbreach
+  NEXTAUTH_SECRET: ci-only-secret-not-for-production
+  NEXTAUTH_URL: http://localhost:3000
+  OPENAI_API_KEY: sk-ci-placeholder
+  OPENAI_MODEL: gpt-5
+  TURBO_TELEMETRY_DISABLED: 1
 
 jobs:
-  quality:
+  changes:
+    name: changes
     runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions:
+      contents: read
+      pull-requests: read
+    outputs:
+      all: ${{ github.event_name != 'pull_request' || steps.filter.outputs.root == 'true' }}
+      web: ${{ steps.filter.outputs.web == 'true' }}
+      ui: ${{ steps.filter.outputs.ui == 'true' }}
+      page: ${{ steps.filter.outputs.page == 'true' }}
+      docs: ${{ steps.filter.outputs.docs == 'true' }}
+    steps:
+      - uses: actions/checkout@v4
+        if: github.event_name != 'pull_request'
+      - uses: dorny/paths-filter@ceb8a2b8f2d89434be7ff52d3de7ec3738c5cc9d # v4.0.3
+        id: filter
+        with:
+          filters: |
+            web:
+              - 'web/**'
+              - 'page/**'
+              - 'ui/**'
+            ui:
+              - 'ui/**'
+            page:
+              - 'page/**'
+              - 'ui/**'
+            docs:
+              - 'docs/**'
+              - 'ui/**'
+              - 'web/docs/api.md'
+            root:
+              - 'package.json'
+              - 'pnpm-lock.yaml'
+              - 'pnpm-workspace.yaml'
+              - 'turbo.json'
+              - 'lefthook.yml'
+              - '.commitlintrc.json'
+              - '.nvmrc'
+              - 'scripts/**'
+              - '.github/workflows/ci.yml'
+              - '.github/workflows/product-ci.yml'
+
+  root:
+    name: root files
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
         with:
           node-version-file: .nvmrc
-      - run: corepack enable
-      - run: pnpm install --frozen-lockfile
-      - run: pnpm run verify
-        env:
-          DATABASE_URL: postgresql://ci:ci@localhost:5432/nullbreach
-          NEXTAUTH_SECRET: ci-only-secret-not-for-production
-          NEXTAUTH_URL: http://localhost:3000
-          OPENAI_API_KEY: sk-ci-placeholder
-          OPENAI_MODEL: gpt-5
+      - run: corepack enable && pnpm install --frozen-lockfile
+      - name: Prettier over the files outside the components
+        run: pnpm exec prettier --check .
+
+  web:
+    name: web
+    needs: changes
+    if: needs.changes.outputs.all == 'true' || needs.changes.outputs.web == 'true'
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version-file: .nvmrc
+      - run: corepack enable && pnpm install --frozen-lockfile
+      - run: pnpm exec turbo run lint format:check typecheck test:coverage build --filter=@nullbreach/web
       - uses: actions/upload-artifact@v4
         if: always()
         with:
-          name: coverage-${{ github.sha }}
+          name: web-coverage-${{ github.sha }}
           path: web/coverage/
           if-no-files-found: warn
-      - name: Report result to pull request
-        if: always() && github.event_name == 'pull_request'
-        uses: actions/github-script@v7
+
+  ui:
+    name: ui
+    needs: changes
+    if: needs.changes.outputs.all == 'true' || needs.changes.outputs.ui == 'true'
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
         with:
-          script: |
-            const body = `CI ${process.env.STATUS === 'success' ? 'passed' : 'failed'} for ${context.sha}.`;
-            await github.rest.issues.createComment({
-              owner: context.repo.owner,
-              repo: context.repo.repo,
-              issue_number: context.issue.number,
-              body,
-            });
-        env:
-          STATUS: ${{ job.status }}
+          node-version-file: .nvmrc
+      - run: corepack enable && pnpm install --frozen-lockfile
+      - run: pnpm exec turbo run lint format:check typecheck test:coverage build storybook:build --filter=@nullbreach/ui
+
+  page:
+    name: page
+    needs: changes
+    if: needs.changes.outputs.all == 'true' || needs.changes.outputs.page == 'true'
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version-file: .nvmrc
+      - run: corepack enable && pnpm install --frozen-lockfile
+      - run: pnpm exec turbo run lint format:check typecheck test:coverage build --filter=@nullbreach/page
+
+  docs:
+    name: docs
+    needs: changes
+    if: needs.changes.outputs.all == 'true' || needs.changes.outputs.docs == 'true'
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version-file: .nvmrc
+      - run: corepack enable && pnpm install --frozen-lockfile
+      - run: pnpm exec turbo run lint format:check typecheck test:coverage build --filter=@nullbreach/docs
 
   ci:
-    needs: [quality]
+    needs: [changes, root, web, ui, page, docs]
     if: always()
     uses: ./.github/workflows/product-ci.yml
     with:
-      quality-result: ${{ needs.quality.result }}
+      results: ${{ toJSON(needs) }}

@@ -1,0 +1,53 @@
+# Releases each component that changed, on the dev -> stg -> main flow: a
+# pre-release `<component>-vX.Y.Z-rc.N` on stg, the final version on main and
+# a `chore(release)` PR into dev with the changelogs, the version files and
+# docs/versions.json. A manual run is always a dry run (`pnpm run
+# release:dry`). Runs only once the lumina-w-release App is set up for this
+# repository (RELEASE_APP_CLIENT_ID variable, RELEASE_APP_PRIVATE_KEY secret).
+
+name: Release
+
+on:
+  push:
+    branches: [stg, main]
+  workflow_dispatch:
+
+permissions: {}
+
+jobs:
+  configuration:
+    runs-on: ubuntu-latest
+    timeout-minutes: 2
+    outputs:
+      enabled: ${{ steps.check.outputs.enabled }}
+    steps:
+      - id: check
+        env:
+          CLIENT_ID: ${{ vars.RELEASE_APP_CLIENT_ID }}
+        run: |
+          if [ -z "$CLIENT_ID" ]; then
+            echo "::notice::Release skipped: set the RELEASE_APP_CLIENT_ID variable and the RELEASE_APP_PRIVATE_KEY secret of the lumina-w-release App."
+            echo "enabled=false" >> "$GITHUB_OUTPUT"
+          else
+            echo "enabled=true" >> "$GITHUB_OUTPUT"
+          fi
+
+  release:
+    needs: configuration
+    if: needs.configuration.outputs.enabled == 'true'
+    permissions:
+      contents: write
+      pull-requests: read
+    uses: lumina-w/engineering-standards/.github/workflows/shared-release-flow.yml@v3.1.1
+    with:
+      dry-run: ${{ github.event_name == 'workflow_dispatch' }}
+      product-manifest: docs/versions.json
+      components: >-
+        [
+          {"name": "web", "paths": ["web/"], "version-file": "web/package.json", "changelog": "web/CHANGELOG.md"},
+          {"name": "ui", "paths": ["ui/"], "version-file": "ui/package.json", "changelog": "ui/CHANGELOG.md"},
+          {"name": "page", "paths": ["page/"], "version-file": "page/package.json", "changelog": "page/CHANGELOG.md"},
+          {"name": "docs", "paths": ["docs/"], "version-file": "docs/package.json", "changelog": "docs/CHANGELOG.md"}
+        ]
+    secrets:
+      RELEASE_APP_PRIVATE_KEY: ${{ secrets.RELEASE_APP_PRIVATE_KEY }}

@@ -3,7 +3,7 @@
 .githooks/
 .swc/
 .turbo/
-internal/
+web/docs/
 web/__tests__/
 web/coverage/
 web/playwright-report/

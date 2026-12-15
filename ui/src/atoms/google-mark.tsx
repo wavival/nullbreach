@@ -7,7 +7,7 @@ export function GoogleMark({ className, ...props }: SVGAttributes<SVGElement>) {
     <svg
       aria-hidden="true"
       focusable="false"
-      className={cn("size-4", className)}
+      className={cn("size-icon", className)}
       viewBox="0 0 24 24"
       {...props}
     >

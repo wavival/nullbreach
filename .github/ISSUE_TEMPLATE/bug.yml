@@ -2,6 +2,13 @@ name: Bug report
 description: Report a reproducible defect.
 labels: ["type: bug"]
 body:
+  - type: dropdown
+    id: component
+    attributes:
+      label: Component
+      description: The folder the change belongs to.
+      options: [web, page, ui, docs, repository]
+    validations: { required: true }
   - type: textarea
     attributes: { label: Description, description: What happened? }
     validations: { required: true }

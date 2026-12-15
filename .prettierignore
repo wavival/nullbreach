@@ -1,11 +1,3 @@
-page/.astro/
-page/dist/
-ui/dist/
-ui/storybook-static/
-docs/.astro/
-docs/dist/
-web/public/nullbreach/
-web/.next/
 coverage/
 playwright-report/
 test-results/
@@ -13,3 +5,8 @@ pnpm-lock.yaml
 .turbo/
 .agents/
 .claude/shared-git-flow.md
+web/
+page/
+ui/
+docs/
+.backups/

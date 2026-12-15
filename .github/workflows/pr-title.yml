@@ -16,5 +16,5 @@ jobs:
     uses: lumina-w/engineering-standards/.github/workflows/shared-pr-title.yml@v3.0.2
     with:
       runner-label: ubuntu-latest
-      config-file: commitlint.config.cjs
-      install-dependencies: false
+      config-file: .commitlintrc.json
+      dev-standards-ref: v3.1.1

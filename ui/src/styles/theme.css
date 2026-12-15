@@ -26,6 +26,7 @@
   --color-foreground-muted: var(--nb-color-muted);
   --color-foreground-subtle: var(--nb-color-subtle);
   --color-border: var(--nb-color-border);
+  --color-keyword: var(--nb-color-keyword);
   --color-danger: var(--nb-color-danger);
   --color-success: var(--nb-color-success);
   --color-severity-critical: var(--nb-color-severity-critical);
@@ -35,8 +36,9 @@
 
   /*
    * These names shadow the container scale in max-w-*: max-w-xl is 24px,
-   * not 36rem. Use max-w-[<size>] for widths, or max-w-7xl and up.
+   * not 36rem. Widths are spacing tokens (max-w-prose, max-w-card-width).
    */
+  --spacing-2xs: var(--nb-space-2xs);
   --spacing-xs: var(--nb-space-xs);
   --spacing-sm: var(--nb-space-sm);
   --spacing-md: var(--nb-space-md);
@@ -46,6 +48,34 @@
   --spacing-3xl: var(--nb-space-3xl);
   --spacing-4xl: var(--nb-space-4xl);
   --spacing-navbar: var(--nb-space-4xl);
+  --spacing-section: var(--nb-space-section);
+  --spacing-hero: var(--nb-space-hero);
+  --spacing-panel: var(--nb-space-panel);
+  --spacing-frame: var(--nb-space-frame);
+  --spacing-frame-gap: var(--nb-space-frame-gap);
+  --spacing-card: var(--nb-space-card);
+  --spacing-anchor: var(--nb-space-anchor);
+  --spacing-dot-sm: var(--nb-size-dot-sm);
+  --spacing-dot: var(--nb-size-dot);
+  --spacing-icon: var(--nb-size-icon);
+  --spacing-control-xs: var(--nb-size-control-xs);
+  --spacing-toggle: var(--nb-size-toggle);
+  --spacing-toggle-width: var(--nb-size-toggle-width);
+  --spacing-control-sm: var(--nb-size-control-sm);
+  --spacing-control: var(--nb-size-control);
+  --spacing-control-lg: var(--nb-size-control-lg);
+  --spacing-track: var(--nb-size-track);
+  --spacing-avatar-sm: var(--nb-size-avatar-sm);
+  --spacing-avatar: var(--nb-size-avatar);
+  --spacing-card-min: var(--nb-size-card-min);
+  --spacing-panel-min: var(--nb-size-panel-min);
+  --spacing-menu: var(--nb-size-menu);
+  --spacing-prose: var(--nb-width-prose);
+  --spacing-card-width: var(--nb-width-card);
+  --spacing-measure: var(--nb-width-measure);
+  --leading-lead: var(--nb-leading-lead);
+  --leading-code: var(--nb-leading-code);
+  --container-content: var(--nb-width-content);
 
   --radius-xs: var(--nb-radius);
   --radius-sm: var(--nb-radius);
@@ -80,8 +110,52 @@
   --text-label: var(--nb-text-body-sm);
   --text-label--line-height: 1.4;
   --text-label--letter-spacing: 0.5px;
+  --text-caption: var(--nb-text-caption);
+  --text-caption--line-height: 1.4;
+  --text-tag: var(--nb-text-tag);
+  --text-tag--line-height: 1.4;
   --text-code: var(--nb-text-code);
   --text-code--line-height: 1.5;
 
+  --text-display: var(--nb-text-display);
+  --text-display--line-height: 1.14;
+  --text-display--letter-spacing: -0.045em;
+  --text-display--font-weight: 600;
+  --text-display-compact: var(--nb-text-display-compact);
+  --text-display-compact--line-height: 1.14;
+  --text-display-compact--letter-spacing: -0.045em;
+  --text-display-compact--font-weight: 600;
+  --text-display-sm: var(--nb-text-display-sm);
+  --text-display-sm--line-height: 1.2;
+  --text-display-sm--font-weight: 600;
+
   --ease-out-expo: var(--nb-ease-out);
+
+  --animate-blink: nb-blink 1.1s steps(1) infinite;
+  --animate-type: nb-type 0.7s steps(12, end) forwards;
+  --animate-fill: nb-fill 1.8s ease-out both;
+
+  @keyframes nb-blink {
+    0%,
+    49% {
+      opacity: 1;
+    }
+    50%,
+    100% {
+      opacity: 0;
+    }
+  }
+  @keyframes nb-type {
+    from {
+      width: 0;
+    }
+    to {
+      width: 12ch;
+    }
+  }
+  @keyframes nb-fill {
+    from {
+      width: 0;
+    }
+  }
 }

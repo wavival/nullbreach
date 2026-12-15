@@ -8,7 +8,7 @@ export function Prose({ className, ...props }: ProseProps) {
   return (
     <div
       className={cn(
-        "max-w-[48rem] text-body-lg leading-relaxed text-foreground",
+        "max-w-prose text-body-lg leading-relaxed text-foreground",
         "[&_h1]:mb-lg [&_h1]:font-mono [&_h1]:text-h2",
         "[&_h2]:mb-md [&_h2]:mt-2xl [&_h2]:font-mono [&_h2]:text-h3",
         "[&_h3]:mb-sm [&_h3]:mt-xl [&_h3]:font-mono [&_h3]:text-h4",

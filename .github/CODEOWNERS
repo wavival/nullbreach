@@ -7,3 +7,8 @@
 /.github/workflows/ @wavival
 /.github/actions/ @wavival
 /.github/CODEOWNERS @wavival
+# One owner rule per component folder (monorepo standard).
+/web/ @wavival
+/page/ @wavival
+/ui/ @wavival
+/docs/ @wavival

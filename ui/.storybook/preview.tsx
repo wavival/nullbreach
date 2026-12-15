@@ -6,6 +6,25 @@ const preview: Preview = {
     layout: "padded",
     a11y: { test: "error" },
     backgrounds: { disable: true },
+    options: {
+      storySort: {
+        order: [
+          "Foundations",
+          [
+            "Colors",
+            "Typography",
+            "Spacing",
+            "Sizes",
+            "Radius and shadow",
+            "Motion",
+            "Layout",
+          ],
+          "Atoms",
+          "Molecules",
+          "Organisms",
+        ],
+      },
+    },
   },
   decorators: [
     (Story) => (

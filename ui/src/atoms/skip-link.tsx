@@ -16,7 +16,7 @@ export function SkipLink({
     <a
       href={href}
       className={cn(
-        "fixed left-lg top-lg z-100 -translate-y-[200%] rounded bg-primary px-md py-sm font-mono text-body text-primary-foreground focus:translate-y-0",
+        "fixed left-lg top-lg z-(--nb-z-skip-link) -translate-y-[200%] rounded bg-primary px-md py-sm font-mono text-body text-primary-foreground focus:translate-y-0",
         className,
       )}
       {...props}

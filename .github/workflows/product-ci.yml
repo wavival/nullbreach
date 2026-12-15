@@ -1,12 +1,14 @@
 name: Product quality gate
 
 # The single required check of the product CI (`ci / gate` in
-# lumina-w/engineering-standards rules/flow.json): it passes only when the
-# quality job of ci.yml passed.
+# lumina-w/engineering-standards rules/flow.json). It fails when a job of
+# ci.yml failed or was cancelled; a component skipped because the PR did not
+# touch it passes.
 on:
   workflow_call:
     inputs:
-      quality-result:
+      results:
+        description: The `needs` context of ci.yml, as JSON
         type: string
         required: true
 
@@ -18,8 +20,12 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 5
     steps:
-      - name: Require all quality checks
+      - name: Fail when a needed job failed or was cancelled
         env:
-          QUALITY_RESULT: ${{ inputs.quality-result }}
+          RESULTS: ${{ inputs.results }}
         run: |
-          test "$QUALITY_RESULT" = success
+          echo "$RESULTS" | jq -r 'to_entries[] | "\(.key): \(.value.result)"'
+          if echo "$RESULTS" | jq -e '[.[].result] | any(. == "failure" or . == "cancelled")' >/dev/null; then
+            exit 1
+          fi
+          echo "Every needed job passed or was skipped."

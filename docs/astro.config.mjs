@@ -10,8 +10,8 @@ export default defineConfig({
   vite: {
     resolve: {
       alias: {
-        // The API reference stays in internal/ and is rendered from there.
-        "@internal": fileURLToPath(new URL("../internal", import.meta.url)),
+        // The API reference lives next to the route handlers, in web/docs/.
+        "@web-docs": fileURLToPath(new URL("../web/docs", import.meta.url)),
       },
     },
   },
